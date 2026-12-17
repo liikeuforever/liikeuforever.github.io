@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Xu ZiHang Homepage V3 — Less Is More
+   Xu ZiHang Homepage — Less Is More
    Pure White (#FFFFFF) + WeChat Green (#07C160 / #06753B AA)
-   Typography: Inter & Newsreader (Latin/Digits) + PingFang SC (Chinese)
+   Typography: Newsreader (Name) & Inter (Latin/Digits) + PingFang SC (CJK)
    ========================================================================== */
 
 @font-face {
@@ -15,11 +15,11 @@
 
 @font-face {
   font-family: 'NewsreaderLatin';
-  src: url('../fonts/newsreader-latin.woff2') format('woff2');
-  font-weight: 500 600;
+  src: url('../fonts/newsreader-name.woff2') format('woff2');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+2000-206F;
+  unicode-range: U+20, U+48, U+58, U+5A, U+61, U+67, U+69, U+6E, U+75;
 }
 
 :root {
@@ -38,7 +38,7 @@
   --hairline: rgba(22, 24, 26, 0.07);
   --pill-border: rgba(22, 24, 26, 0.085);
 
-  /* Latin/Numbers use sculpted Inter; Chinese renders strictly in PingFang SC */
+  /* Latin/Numbers use Inter; Chinese renders strictly in PingFang SC */
   --font-sans: 'InterLatin', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'PingFang TC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
   --font-display: 'NewsreaderLatin', Georgia, 'PingFang SC', serif;
   --font-cn: 'PingFang SC', 'PingFang TC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
@@ -67,14 +67,11 @@ html {
 
 body {
   min-height: 100vh;
+  background-color: var(--bg-page);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-feature-settings: 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv11' 1, 'kern' 1;
+  font-feature-settings: 'kern' 1;
   line-height: 1.78;
-  background:
-    radial-gradient(860px 380px at 14% -8%, rgba(7, 193, 96, 0.045), transparent 60%),
-    radial-gradient(680px 340px at 94% 12%, rgba(7, 193, 96, 0.028), transparent 56%),
-    #ffffff;
 }
 
 a {
@@ -99,14 +96,14 @@ a:focus-visible, button:focus-visible {
   top: 0;
   z-index: 40;
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease);
 }
 .page-nav-wrap.is-scrolled {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border-bottom-color: var(--hairline);
 }
 
@@ -129,7 +126,7 @@ a:focus-visible, button:focus-visible {
 }
 .nav-pill:hover {
   color: var(--wx-green-text);
-  background: rgba(255, 255, 255, 0.9);
+  background: #ffffff;
 }
 .nav-pill.is-active {
   color: var(--wx-green-text);

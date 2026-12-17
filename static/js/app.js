@@ -121,7 +121,7 @@
       }
     });
     document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
       drawers.forEach(drawer => {
         if (drawer.hidden) return;
         if (drawer.contains(document.activeElement)) {
@@ -129,6 +129,55 @@
           toggle?.focus({ preventScroll: true });
         }
         setDrawer(drawer, false);
+      });
+    });
+  }
+
+  function initDialogs() {
+    const lastTrigger = new WeakMap();
+
+    document.querySelectorAll('[data-dialog]').forEach(dialog => {
+      function restoreFocus() {
+        if (dialog.hasAttribute('open')) return;
+        const trigger = lastTrigger.get(dialog);
+        lastTrigger.delete(dialog);
+        trigger?.focus({ preventScroll: true });
+      }
+
+      function close() {
+        if (typeof dialog.close === 'function') dialog.close();
+        else {
+          dialog.removeAttribute('open');
+          restoreFocus();
+        }
+      }
+
+      dialog.addEventListener('close', restoreFocus);
+      dialog.querySelectorAll('[data-dialog-close]').forEach(btn => btn.addEventListener('click', close));
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) close();
+      });
+      if (typeof dialog.showModal !== 'function') {
+        dialog.setAttribute('role', 'dialog');
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && dialog.hasAttribute('open')) close();
+        });
+      }
+    });
+
+    document.querySelectorAll('[data-dialog-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dialog = document.getElementById(btn.dataset.dialogOpen);
+        if (!dialog?.hasAttribute('data-dialog') || dialog.hasAttribute('open')) return;
+        dialog.querySelectorAll('img[data-lazy-src]').forEach(img => {
+          if (!img.getAttribute('src')) img.src = img.dataset.lazySrc;
+        });
+        lastTrigger.set(dialog, btn);
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else {
+          dialog.setAttribute('open', '');
+          dialog.querySelector('[data-dialog-close]')?.focus({ preventScroll: true });
+        }
       });
     });
   }
@@ -211,6 +260,7 @@
   function init() {
     initNavigation();
     initDrawers();
+    initDialogs();
     initCopy();
   }
 

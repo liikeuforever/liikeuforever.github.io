@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Xu ZiHang Homepage V3 — Gallery-Minimal Editorial Components
+   Xu ZiHang Homepage — Gallery-Minimal Editorial Components & WeChat Dialog
    ========================================================================== */
 
 /* Hero */
@@ -62,6 +62,7 @@
   text-decoration-thickness: 1.25px;
   transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
 }
+
 .hero-bio a:hover,
 .news-body a:hover {
   color: var(--wx-green-hover);
@@ -116,7 +117,7 @@
 }
 
 /* ==========================================================================
-   5-Logo Institutional Ribbon — Calm, Borderless, Single Row on Desktop
+   5-Logo Institutional Ribbon — Borderless, Single Row on Desktop
    ========================================================================== */
 .affiliation-bar {
   display: flex;
@@ -159,7 +160,7 @@
 .affil-icity { height: 25px; }
 
 /* ==========================================================================
-   News — Pure Typographic Rows (Tabular Latin Numerals)
+   News — Pure Typographic Rows
    ========================================================================== */
 .news-list { list-style: none; }
 
@@ -192,7 +193,7 @@
 }
 
 /* ==========================================================================
-   Publications — Open Editorial Rows (No Box Clutter)
+   Publications — Open Editorial Rows
    ========================================================================== */
 .pub-list {
   display: flex;
@@ -204,14 +205,6 @@
   border-top: 1px solid var(--hairline);
 }
 .pub-row:first-child { padding-top: 4px; border-top: none; }
-
-.pub-row-review {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-}
 
 .pub-venue-line {
   font-size: 0.85rem;
@@ -332,9 +325,7 @@
    ========================================================================== */
 .clean-list { list-style: none; }
 
-.clean-row {
-  border-top: 1px solid var(--hairline);
-}
+.clean-row { border-top: 1px solid var(--hairline); }
 .clean-row:first-child { border-top: none; }
 
 .note-link {
@@ -346,7 +337,7 @@
   color: var(--ink-primary);
   font-weight: 400;
 }
-.note-link:hover .note-title { color: var(--wx-green-text); }
+.note-link:hover .note-title,
 .note-link:hover .note-meta { color: var(--wx-green-text); }
 
 .note-title {
@@ -374,11 +365,7 @@
   border-top: 1px solid var(--hairline);
 }
 .honor-row:first-child { border-top: none; }
-
-.honor-name {
-  font-size: 0.95rem;
-  color: var(--ink-primary);
-}
+.honor-name { font-size: 0.95rem; color: var(--ink-primary); }
 
 .honor-meta {
   display: inline-flex;
@@ -388,12 +375,84 @@
   font-size: 0.86rem;
   font-variant-numeric: tabular-nums;
 }
-
 .honor-award { color: var(--ink-secondary); font-weight: 500; }
 .honor-award.is-gold { color: var(--wx-green-text); font-weight: 600; }
 .honor-year { color: var(--ink-muted); }
 
+/* ==========================================================================
+   WeChat QR Native Dialog Modal (Pure White + Margin Auto Centering)
+   ========================================================================== */
+.qr-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--pill-border);
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--ink-primary);
+  width: min(336px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-shadow: 0 24px 60px -16px rgba(22, 24, 26, 0.24);
+}
+
+.qr-dialog::backdrop {
+  background: rgba(22, 24, 26, 0.34);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.qr-dialog-inner {
+  padding: 14px 20px 22px;
+  text-align: center;
+}
+
+.qr-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.qr-dialog-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.qr-dialog-close {
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px -6px 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.qr-dialog-close:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+.qr-dialog-close:focus-visible { border-radius: 50%; }
+
+.qr-image {
+  display: block;
+  width: 100%;
+  max-width: 272px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+  -webkit-touch-callout: default;
+}
+
 @media (max-width: 640px) {
+  .social-pills { gap: 9px; }
+  .pill-btn { padding: 8px 14px; font-size: 0.86rem; }
   .affiliation-bar { gap: 16px 22px; margin: 40px 0 60px; }
   .affil-swjtu { height: 30px; }
   .affil-wechat, .affil-jd { height: 23px; }
