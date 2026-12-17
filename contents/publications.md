@@ -1,1 +1,0 @@
-- *Huajun He, <strong><strong>Zihang Xu</strong></strong>, Ruiyuan Li, Jie Bao, Tianrui Li, Yu Zheng. TMan: A High-Performance Trajectory Data Management System Based on Key-value Stores. <strong><strong>ICDE’24</strong></strong>.*[[Paper]](https://scholar.google.com.hk/citations?view_op=view_citation&hl=zh-CN&user=75NZ9ngAAAAJ&citation_for_view=75NZ9ngAAAAJ:u5HHmVD_uO8C)

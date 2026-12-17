@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Xu ZiHang Homepage V3 — Less Is More
+   Pure White (#FFFFFF) + WeChat Green (#07C160 / #06753B AA)
+   Typography: Inter & Newsreader (Latin/Digits) + PingFang SC (Chinese)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'InterLatin';
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212;
+}
+
+@font-face {
+  font-family: 'NewsreaderLatin';
+  src: url('../fonts/newsreader-latin.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --bg-subtle: #f7f9f8;
+  --bg-mint: #f2fbf6;
+
+  --wx-green: #07c160;
+  --wx-green-text: #06753b;   /* WCAG AA >= 5.8:1 on #FFFFFF */
+  --wx-green-hover: #055e2f;  /* WCAG AA >= 7.9:1 on #FFFFFF */
+  --wx-green-line: rgba(7, 193, 96, 0.28);
+
+  --ink-primary: #16181a;
+  --ink-secondary: #495057;
+  --ink-muted: #666d76;
+  --hairline: rgba(22, 24, 26, 0.07);
+  --pill-border: rgba(22, 24, 26, 0.085);
+
+  /* Latin/Numbers use sculpted Inter; Chinese renders strictly in PingFang SC */
+  --font-sans: 'InterLatin', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'PingFang TC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+  --font-display: 'NewsreaderLatin', Georgia, 'PingFang SC', serif;
+  --font-cn: 'PingFang SC', 'PingFang TC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --container-max: 780px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --shadow-pill: 0 2px 8px rgba(22, 24, 26, 0.045), 0 1px 2px rgba(22, 24, 26, 0.03);
+  --shadow-pill-hover: 0 8px 20px -10px rgba(7, 193, 96, 0.34), 0 2px 6px rgba(22, 24, 26, 0.05);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv11' 1, 'kern' 1;
+  line-height: 1.78;
+  background:
+    radial-gradient(860px 380px at 14% -8%, rgba(7, 193, 96, 0.045), transparent 60%),
+    radial-gradient(680px 340px at 94% 12%, rgba(7, 193, 96, 0.028), transparent 56%),
+    #ffffff;
+}
+
+a {
+  color: var(--wx-green-text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.18s var(--ease), opacity 0.18s var(--ease), transform 0.2s var(--ease);
+}
+a:hover { color: var(--wx-green-hover); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--wx-green-text);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Centered Floating Pill Navigation
+   ========================================================================== */
+.page-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+.page-nav-wrap.is-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--hairline);
+}
+
+.page-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease), box-shadow 0.2s var(--ease);
+}
+.nav-pill:hover {
+  color: var(--wx-green-text);
+  background: rgba(255, 255, 255, 0.9);
+}
+.nav-pill.is-active {
+  color: var(--wx-green-text);
+  font-weight: 600;
+  background: #ffffff;
+  box-shadow: var(--shadow-pill);
+}
+
+/* ==========================================================================
+   Container & Section Rhythm
+   ========================================================================== */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 64px 28px 56px;
+}
+
+.section {
+  scroll-margin-top: var(--nav-offset, 84px);
+  margin-bottom: 84px;
+}
+.section:last-of-type { margin-bottom: 24px; }
+[data-spy-section]:focus { outline: none; }
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-bottom: 28px;
+}
+.section-heading::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wx-green);
+  transform: translateY(-3px);
+  flex-shrink: 0;
+}
+
+/* Footer & Live Toast */
+.site-footer {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 28px 28px 52px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 10px);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.toast[hidden] { display: none; }
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 640px) {
+  .container { padding: 40px 20px 40px; }
+  .section { margin-bottom: 64px; scroll-margin-top: var(--nav-offset, 96px); }
+  .nav-pill { padding: 5px 12px; font-size: 0.84rem; }
+  .site-footer { padding: 24px 20px 40px; flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

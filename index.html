@@ -1,501 +1,261 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>xuzihang's blog</title>
-    <link rel="icon" type="image/x-icon" href="static/assets/Congrui.ico" />
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-            line-height: 1.7;
-            color: #2c3e50;
-            background-color: #fdfdfd;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 40px;
-            font-size: 16px;
-            letter-spacing: 0.3px;
-        }
-
-        /* 主标题 */
-        .main-title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: #1a1a1a;
-            margin-bottom: 50px;
-            letter-spacing: -0.03em;
-            line-height: 1.1;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        /* 导航菜单 */
-        .nav-menu {
-            margin-bottom: 70px;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 20px;
-        }
-
-        .nav-menu a {
-            color: rgb(0, 82, 217);
-            text-decoration: underline;
-            font-size: 1.6rem;
-            font-weight: 600;
-            margin-right: 35px;
-            transition: all 0.3s ease;
-            position: relative;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 4px;
-        }
-
-        .nav-menu a:hover {
-            opacity: 0.8;
-            transform: translateY(-1px);
-        }
-
-        .nav-menu a.active {
-            color: rgb(0, 82, 217);
-            text-decoration: underline;
-            text-decoration-thickness: 3px;
-        }
-
-        /* 问候语 */
-        .greeting {
-            font-size: 3.2rem;
-            font-weight: 800;
-            color: #1a1a1a;
-            margin-bottom: 50px;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        /* 简介 */
-        .intro {
-            font-size: 1.3rem;
-            color: #555;
-            margin-bottom: 60px;
-            line-height: 1.8;
-            font-weight: 400;
-            letter-spacing: 0.2px;
-        }
-
-        .intro a {
-            color: rgb(0, 82, 217);
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 3px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .intro a:hover {
-            opacity: 0.8;
-            text-decoration-thickness: 3px;
-        }
-
-        /* 列表样式 */
-        .content-list {
-            list-style: none;
-            margin-bottom: 50px;
-        }
-
-        .content-list li {
-            margin-bottom: 16px;
-            font-size: 1.3rem;
-            line-height: 1.6;
-        }
-
-        .content-list a {
-            color: rgb(0, 82, 217);
-            text-decoration: underline;
-            font-weight: 600;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .content-list a:hover {
-            opacity: 0.8;
-            text-decoration-thickness: 3px;
-            transform: translateX(3px);
-        }
-
-        /* 内容区域 */
-        .content-section {
-            margin-bottom: 60px;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-bottom: 30px;
-            letter-spacing: -0.02em;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        .section-content {
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: #555;
-            letter-spacing: 0.2px;
-        }
-
-        .section-content p {
-            margin-bottom: 24px;
-        }
-
-        .section-content a {
-            color: rgb(0, 82, 217);
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 3px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .section-content a:hover {
-            opacity: 0.8;
-            text-decoration-thickness: 3px;
-        }
-
-        /* 联系方式 */
-        .contact-info {
-            margin-bottom: 40px;
-        }
-
-        .contact-info p {
-            margin-bottom: 12px;
-            font-size: 1.15rem;
-            line-height: 1.6;
-        }
-
-        /* 教育背景 */
-        .education-item {
-            margin-bottom: 20px;
-            font-size: 1.15rem;
-            line-height: 1.6;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-left: 4px solid rgb(0, 82, 217);
-            border-radius: 4px;
-        }
-
-        /* 奖项列表 */
-        .awards-list {
-            list-style: none;
-        }
-
-        .awards-list li {
-            margin-bottom: 24px;
-            font-size: 1.15rem;
-            line-height: 1.7;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-            border-left: 4px solid rgb(0, 82, 217);
-            transition: all 0.3s ease;
-        }
-
-        .awards-list li:hover {
-            background-color: #f0f4f8;
-            transform: translateX(5px);
-        }
-
-        .award-name {
-            font-weight: 700;
-            color: #1a1a1a;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .award-level {
-            color: rgb(0, 82, 217);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .award-year {
-            color: #666;
-            font-weight: 500;
-        }
-
-        /* 页脚 */
-        .footer {
-            margin-top: 100px;
-            padding-top: 40px;
-            border-top: 2px solid #f0f0f0;
-            font-size: 1rem;
-            color: #888;
-            text-align: center;
-            letter-spacing: 0.3px;
-        }
-
-        .footer a {
-            color: rgb(0, 82, 217);
-            text-decoration: none;
-        }
-
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            body {
-                padding: 30px 20px;
-                font-size: 15px;
-            }
-
-            .main-title {
-                font-size: 2.8rem;
-            }
-
-            .greeting {
-                font-size: 2.5rem;
-            }
-
-            .nav-menu a {
-                font-size: 1.4rem;
-                margin-right: 25px;
-                display: inline-block;
-                margin-bottom: 12px;
-            }
-
-            .intro {
-                font-size: 1.2rem;
-            }
-
-            .content-list li {
-                font-size: 1.2rem;
-            }
-
-            .section-title {
-                font-size: 1.9rem;
-            }
-
-            .section-content {
-                font-size: 1.1rem;
-            }
-        }
-
-        /* 隐藏其他页面内容 */
-        .page-content {
-            display: none;
-        }
-
-        .page-content.active {
-            display: block;
-        }
-
-        /* 博客和简历特殊样式 */
-        .blog-category {
-            background-color: #f8f9fa;
-            padding: 30px;
-            border-radius: 8px;
-            margin-bottom: 40px;
-            border-left: 4px solid rgb(0, 82, 217);
-        }
-
-        .cv-highlight {
-            background-color: #f0f4f8;
-            padding: 30px;
-            border-radius: 8px;
-            margin-top: 40px;
-            border: 1px solid #e1e8ed;
-        }
-
-        .cv-highlight h3 {
-            color: rgb(0, 82, 217);
-            margin-bottom: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="徐梓航 (Xu ZiHang / DenjiXu) 个人主页：硕士毕业于西南交通大学（师从郑宇教授），现就职于腾讯微信（WXG）微信搜一搜，聚焦 Agent Harness、Agentic Search、GR 与 AI Infra。">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Xu ZiHang | 徐梓航</title>
+  <link rel="icon" type="image/svg+xml" href="static/assets/favicon.svg">
+  <link rel="stylesheet" href="static/css/base.css">
+  <link rel="stylesheet" href="static/css/pages.css">
+  <script src="static/js/app.js" defer></script>
 </head>
 <body>
-    <!-- 主标题 -->
-    <h1 class="main-title">Xu ZiHang's Blog - 徐梓航</h1>
-
-    <!-- 导航菜单 -->
-    <nav class="nav-menu">
-        <a href="#" class="nav-link active" data-page="home">首页</a>
-        <a href="#" class="nav-link" data-page="blog">博客</a>
-        <a href="#" class="nav-link" data-page="about">关于</a>
-        <a href="#" class="nav-link" data-page="cv">简历</a>
-        <a href="#" class="nav-link" data-page="awards">荣誉</a>
+  <header class="page-nav-wrap" data-header>
+    <nav class="page-nav" aria-label="主导航">
+      <a href="#about" class="nav-pill is-active" data-nav-link="about" aria-current="location">关于</a>
+      <a href="#news" class="nav-pill" data-nav-link="news">动态</a>
+      <a href="#publications" class="nav-pill" data-nav-link="publications">论文</a>
+      <a href="#notes" class="nav-pill" data-nav-link="notes">随笔</a>
+      <a href="#honors" class="nav-pill" data-nav-link="honors">荣誉</a>
     </nav>
+  </header>
 
-    <!-- 首页内容 -->
-    <div id="home" class="page-content active">
-        <h2 class="greeting">事已至此，先吃饭吧</h2>
-        
-        <div class="intro">
-            26年应届生 @ <a href="https://www.swjtu.edu.cn/" target="_blank">西南交通大学</a>。曾在 <a href="https://icity.jd.com/" target="_blank">京东城市</a> 和 <a href="https://cn.cnosdb.com/" target="_blank">CnosDB</a> 实习，目前在<a href="https://weixin.qq.com/" target="_blank">腾讯-微信</a>实习。
-        </div>
+  <main class="container">
+    <!-- ==================== About ==================== -->
+    <section id="about" class="hero-section" data-spy-section="about" aria-label="关于我">
+      <div class="hero-title-row">
+        <h1 class="hero-name">Xu ZiHang</h1>
+        <span class="hero-cn">徐梓航</span>
+      </div>
+      <p class="hero-motto">事已至此，先吃饭吧。</p>
 
-        <ul class="content-list">
-            <li>• <a href="#" class="nav-link" data-page="blog">技术博客</a></li>
-            <li>• <a href="#" class="nav-link" data-page="about">身世浮沉</a></li>
-            <li>• <a href="#" class="nav-link" data-page="cv">个人简历</a></li>
-            <li>• <a href="#" class="nav-link" data-page="awards">竞赛奖项</a></li>
-        </ul>
+      <div class="hero-bio">
+        <p>
+          硕士毕业于<a href="https://www.swjtu.edu.cn/" target="_blank" rel="noopener noreferrer">西南交通大学</a>，师从<a href="https://urban-computing.com/yuzheng" target="_blank" rel="noopener noreferrer">郑宇教授</a>；此前亦曾在<a href="https://icity.jd.com/" target="_blank" rel="noopener noreferrer">京东智能城市研究院</a>实习。
+        </p>
+        <p>
+          现就职于<a href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer">腾讯微信事业群（WXG）</a>，聚焦<strong>微信搜一搜</strong>后台与搜索链路研发。当前专注并实践 <strong>Agent Harness</strong>、<strong>Agentic Search</strong>、<strong>GR（Generative Retrieval / Recommendation）</strong> 与 <strong>AI Infra</strong>。
+        </p>
+      </div>
+
+      <div class="social-pills">
+        <button type="button" class="pill-btn" data-copy-text="xuzihang829@outlook.com" data-copied-text="Copied" data-toast-message="已复制邮箱：xuzihang829@outlook.com">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" stroke="#07C160" stroke-width="2"/>
+            <path d="M4.5 7L12 12.5L19.5 7" stroke="#07C160" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-copy-label>Email</span>
+        </button>
+
+        <a href="https://scholar.google.com/citations?user=75NZ9ngAAAAJ" class="pill-btn" target="_blank" rel="noopener noreferrer">
+          <img src="static/assets/logos/scholar.svg" alt="" width="16" height="16">
+          <span>Scholar</span>
+        </a>
+
+        <a href="https://github.com/liikeuforever" class="pill-btn" target="_blank" rel="noopener noreferrer">
+          <img src="static/assets/logos/github.svg" alt="" width="16" height="16">
+          <span>GitHub</span>
+        </a>
+
+        <a href="https://www.zhihu.com/people/mu-xin-xin-69-83" class="pill-btn" target="_blank" rel="noopener noreferrer">
+          <img src="static/assets/logos/zhihu.svg" alt="" width="16" height="16">
+          <span>知乎</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== Affiliations ==================== -->
+    <div class="affiliation-bar" role="group" aria-label="求学与工作机构">
+      <a href="https://www.swjtu.edu.cn/" class="affil-item" target="_blank" rel="noopener noreferrer" title="西南交通大学">
+        <img src="static/assets/logos/swjtu.png" alt="西南交通大学校徽" class="affil-icon affil-swjtu">
+        <span>西南交通大学</span>
+      </a>
+
+      <a href="https://weixin.qq.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="微信">
+        <img src="static/assets/logos/wechat.svg" alt="微信图标" class="affil-icon affil-wechat">
+        <span>微信</span>
+      </a>
+
+      <a href="https://weixin.qq.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="微信搜一搜">
+        <img src="static/assets/logos/wechat-search.svg" alt="微信搜一搜图标" class="affil-icon affil-search">
+        <span>微信搜一搜</span>
+      </a>
+
+      <a href="https://www.jd.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="京东">
+        <img src="static/assets/logos/jd.svg" alt="京东图标" class="affil-icon affil-jd">
+        <span>京东</span>
+      </a>
+
+      <a href="https://icity.jd.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="京东智能城市">
+        <img src="static/assets/logos/jd-icity.png" alt="京东智能城市 JD iCity" class="affil-icon affil-icity">
+      </a>
     </div>
 
-    <!-- 博客页面 -->
-    <div id="blog" class="page-content">
-        <h2 class="section-title">技术博客</h2>
-        
-        <div class="section-content">
-            <p>这里是我的技术博客和学习笔记，记录过程中的思考和发现。</p>
-            
-            <div class="blog-category">
-                <h3 class="section-title">共识算法</h3>
-                <ul class="content-list">
-                    <li>• <a href="https://zhuanlan.zhihu.com/p/690232462" target="_blank">Raft算法的常见优化</a></li>
-                    <li>• <a href="https://zhuanlan.zhihu.com/p/691042932" target="_blank">Multi-Paxos基础笔记</a></li>
-                    <li>• <a href="https://zhuanlan.zhihu.com/p/691921305" target="_blank">Paxos对比Raft：《Paxos vs Raft: Have we reached consensus on distributed consensus?》个人向解读</a></li>
-                </ul>
+    <!-- ==================== News ==================== -->
+    <section id="news" class="section" data-spy-section="news" aria-label="近期动态">
+      <h2 class="section-heading">动态</h2>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026.11</span>
+          <span class="news-body">一篇论文投稿至 <strong>VLDBJ</strong>（Under Review）。</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.07</span>
+          <span class="news-body">硕士毕业于西南交通大学，加入<strong>腾讯微信（WXG）· 微信搜一搜</strong>，聚焦 Agentic Search、GR 与 AI Infra。</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.06</span>
+          <span class="news-body">一作论文 <strong>CoST</strong> 发表于 <strong>IEEE WoWMoM 2026</strong>，代码开源于 <a href="https://github.com/liikeuforever/CoST_traj" target="_blank" rel="noopener noreferrer">GitHub</a>。</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2024.05</span>
+          <span class="news-body">合作论文 <strong>TMan</strong> 发表于 <strong>IEEE ICDE 2024</strong>（CCF-A）。</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== Publications ==================== -->
+    <section id="publications" class="section" data-spy-section="publications" aria-label="发表论文">
+      <h2 class="section-heading">论文</h2>
+
+      <div class="pub-list">
+        <article class="pub-row">
+          <div class="pub-row-review">
+            <div class="pub-venue-line">VLDBJ · Under Review <span class="pub-venue-note">Nov 2026</span></div>
+          </div>
+          <p class="pub-authors">1 manuscript currently under review at <em>The VLDB Journal</em>.</p>
+        </article>
+
+        <article class="pub-row">
+          <div class="pub-venue-line">IEEE WoWMoM 2026 <span class="pub-venue-note">First Author</span></div>
+          <h3 class="pub-title">CoST: An Efficient and Error-Bounded Compression Algorithm for Streaming Trajectories</h3>
+          <p class="pub-authors"><strong>Zihang Xu</strong>, Qinqin Zhou, Zheng Li, Ruiyuan Li, Huajun He, Yu Zheng</p>
+          <div class="pub-links">
+            <a href="https://doi.org/10.1109/WOWMOM69805.2026.00023" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            <a href="https://github.com/liikeuforever/CoST_traj" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            <button type="button" class="text-action" data-bibtex-toggle="bibtex-cost" aria-expanded="false" aria-controls="bibtex-cost">BibTeX</button>
+          </div>
+          <div id="bibtex-cost" class="bibtex-drawer" data-bibtex-drawer hidden>
+            <div class="bibtex-head">
+              <span class="bibtex-label">BibTeX</span>
+              <button type="button" class="copy-btn" data-copy-target="bibtex-cost-code" data-copied-text="Copied" data-toast-message="已复制 CoST BibTeX">Copy</button>
             </div>
+            <pre class="bibtex-code"><code id="bibtex-cost-code">@inproceedings{xu2026cost,
+  title     = {CoST: An Efficient and Error-Bounded Compression Algorithm for Streaming Trajectories},
+  author    = {Xu, Zihang and Zhou, Qinqin and Li, Zheng and Li, Ruiyuan and He, Huajun and Zheng, Yu},
+  booktitle = {2026 IEEE 27th International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)},
+  doi       = {10.1109/WOWMOM69805.2026.00023},
+  year      = {2026}
+}</code></pre>
+          </div>
+        </article>
 
-            <div class="blog-category">
-                <h3 class="section-title">LSM-Tree</h3>
-                <ul class="content-list">
-                    <li>• <a href="https://zhuanlan.zhihu.com/p/693363879" target="_blank">关于B+Tree、LSM：A Survey的一些笔记和思考</a></li>
-                    <li>• <a href="https://www.zhihu.com/column/c_1849944523368718336" target="_blank">Mini-LSM：从0到100构建LSM</a></li>
-                </ul>
+        <article class="pub-row">
+          <div class="pub-venue-line">IEEE ICDE 2024 <span class="pub-venue-note">CCF-A · pp. 4951–4964</span></div>
+          <h3 class="pub-title">TMan: A High-Performance Trajectory Data Management System Based on Key-Value Stores</h3>
+          <p class="pub-authors">Huajun He, <strong>Zihang Xu</strong>, Ruiyuan Li, Jie Bao, Tianrui Li, Yu Zheng</p>
+          <div class="pub-links">
+            <a href="https://doi.org/10.1109/ICDE60146.2024.00376" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            <button type="button" class="text-action" data-bibtex-toggle="bibtex-tman" aria-expanded="false" aria-controls="bibtex-tman">BibTeX</button>
+          </div>
+          <div id="bibtex-tman" class="bibtex-drawer" data-bibtex-drawer hidden>
+            <div class="bibtex-head">
+              <span class="bibtex-label">BibTeX</span>
+              <button type="button" class="copy-btn" data-copy-target="bibtex-tman-code" data-copied-text="Copied" data-toast-message="已复制 TMan BibTeX">Copy</button>
             </div>
+            <pre class="bibtex-code"><code id="bibtex-tman-code">@inproceedings{he2024tman,
+  title     = {TMan: A High-Performance Trajectory Data Management System Based on Key-Value Stores},
+  author    = {He, Huajun and Xu, Zihang and Li, Ruiyuan and Bao, Jie and Li, Tianrui and Zheng, Yu},
+  booktitle = {2024 IEEE 40th International Conference on Data Engineering (ICDE)},
+  pages     = {4951--4964},
+  doi       = {10.1109/ICDE60146.2024.00376},
+  year      = {2024}
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
 
-            <div class="blog-category">
-                <h3 class="section-title">LLM推理</h3>
-                <ul class="content-list">
-                    <li>• <a href="https://zhuanlan.zhihu.com/p/1925703288998823248" target="_blank">Tiny-LLM Week 1 ：从0到1构建LLM指北 Day 1</a></li>
-                </ul>
-            </div>
+    <!-- ==================== Notes ==================== -->
+    <section id="notes" class="section" data-spy-section="notes" aria-label="技术随笔">
+      <h2 class="section-heading">随笔</h2>
 
-        </div>
-    </div>
+      <ul class="clean-list">
+        <li class="clean-row">
+          <a class="note-link" href="https://zhuanlan.zhihu.com/p/1925703288998823248" target="_blank" rel="noopener noreferrer">
+            <span class="note-title">Tiny-LLM Week 1：从 0 到 1 构建 LLM 指北 Day 1</span>
+            <span class="note-meta">LLM Infra ↗</span>
+          </a>
+        </li>
+        <li class="clean-row">
+          <a class="note-link" href="https://www.zhihu.com/column/c_1849944523368718336" target="_blank" rel="noopener noreferrer">
+            <span class="note-title">Mini-LSM：从 0 到 100 构建 LSM</span>
+            <span class="note-meta">Storage ↗</span>
+          </a>
+        </li>
+        <li class="clean-row">
+          <a class="note-link" href="https://zhuanlan.zhihu.com/p/693363879" target="_blank" rel="noopener noreferrer">
+            <span class="note-title">关于 B+Tree、LSM：A Survey 的一些笔记和思考</span>
+            <span class="note-meta">Storage ↗</span>
+          </a>
+        </li>
+        <li class="clean-row">
+          <a class="note-link" href="https://zhuanlan.zhihu.com/p/691921305" target="_blank" rel="noopener noreferrer">
+            <span class="note-title">Paxos 对比 Raft：《Paxos vs Raft》个人向解读</span>
+            <span class="note-meta">Consensus ↗</span>
+          </a>
+        </li>
+        <li class="clean-row">
+          <a class="note-link" href="https://zhuanlan.zhihu.com/p/691042932" target="_blank" rel="noopener noreferrer">
+            <span class="note-title">Multi-Paxos 基础笔记</span>
+            <span class="note-meta">Consensus ↗</span>
+          </a>
+        </li>
+        <li class="clean-row">
+          <a class="note-link" href="https://zhuanlan.zhihu.com/p/690232462" target="_blank" rel="noopener noreferrer">
+            <span class="note-title">Raft 算法的常见优化</span>
+            <span class="note-meta">Consensus ↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-    <!-- 简历页面 -->
-    <div id="cv" class="page-content">
-        <h2 class="section-title">个人简历</h2>
-        
-        <div class="section-content">
-            <p>点击下方链接查看或下载我的详细简历：</p>
-            
-            <div class="content-section">
-                <ul class="content-list">
-                    <li>• <a href="static/assets/cv/xuzihang_cv.pdf" target="_blank">简历 (PDF)</a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <!-- ==================== Honors ==================== -->
+    <section id="honors" class="section" data-spy-section="honors" aria-label="竞赛荣誉">
+      <h2 class="section-heading">荣誉</h2>
 
-    <!-- 关于页面 -->
-    <div id="about" class="page-content">
-        <h2 class="section-title">身世浮沉</h2>
-        
-        <div class="section-content">
-            <p>我目前是西南交通大学计算机与人工智能学院计算机科学与技术专业的研究生。我的研究兴趣涵盖数据库、时空数据、数据挖掘和分布式系统，主要专注于基于时空数据（如轨迹数据）的高可用、高性能数据管理工具的设计与实现。自2022年10月起，我在 <a href="http://urban-computing.com/yuzheng" target="_blank">郑宇教授</a> 的指导下进行相关研究。</p>
+      <ul class="clean-list">
+        <li class="honor-row">
+          <span class="honor-name">ICPC 四川省大学生程序设计竞赛</span>
+          <span class="honor-meta"><span class="honor-award is-gold">金奖</span><span class="honor-year">2022</span></span>
+        </li>
+        <li class="honor-row">
+          <span class="honor-name">ICPC 国际大学生程序设计竞赛（杭州站）</span>
+          <span class="honor-meta"><span class="honor-award">铜奖</span><span class="honor-year">2022</span></span>
+        </li>
+        <li class="honor-row">
+          <span class="honor-name">CCPC 中国大学生程序设计竞赛（绵阳站）</span>
+          <span class="honor-meta"><span class="honor-award">铜奖</span><span class="honor-year">2022</span></span>
+        </li>
+        <li class="honor-row">
+          <span class="honor-name">全国大学生数学建模竞赛</span>
+          <span class="honor-meta"><span class="honor-award">二等奖</span><span class="honor-year">2021</span></span>
+        </li>
+        <li class="honor-row">
+          <span class="honor-name">中国大学生服务外包创新创业大赛</span>
+          <span class="honor-meta"><span class="honor-award">二等奖</span><span class="honor-year">2022</span></span>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-            <p>在西南交通大学本科期间，我获得了各种校级荣誉、奖学金和竞赛奖项。通过推免继续在同一所大学深造。从2020年3月开始，在 <a href="https://faculty.swjtu.edu.cn/xinghuanlai" target="_blank">邢焕来教授</a> 的指导下，我深入研究时序分类、强化学习和语义通信领域，这段宝贵的经历锻炼了我的研究能力和科学直觉。</p>
+  <footer class="site-footer">
+    <span>&copy; 2026 Xu ZiHang</span>
+    <span>blog.denji.top</span>
+  </footer>
 
-            <p>2022年12月至2023年10月，作为 <a href="https://icity.jd.com/" target="_blank">京东城市智能研究院</a> 的实习生，我加入了 <a href="https://just.jd.com/#/productCenter" target="_blank">JUST（京东城市时空数据引擎）</a> 的研发团队，致力于开发更可靠、高效的轨迹数据管理工具，最终成果成功发表于ICDE 2024会议。</p>
-
-            <p>随后，2024年1月至7月，作为实习生参与了国产时序数据库开源项目 <a href="https://cn.cnosdb.com/" target="_blank">CnosDB</a> 的数据库内核工作。这是我第一次参与开源项目开发，让我深刻体会到了开源项目的魅力。</p>
-            
-            <p>2024年7月至今我有幸来到了腾讯微信事业群 <a href="https://weixin.qq.com/" target="_blank">微信</a> ，作为搜索链路的后台开发实习生参与到微信搜索的开发中。</p>
-
-        </div>
-
-        <div class="content-section">
-            <h3 class="section-title">联系方式</h3>
-            <div class="contact-info">
-                <p><strong>GitHub:</strong> <a href="https://github.com/liikeuforever" target="_blank">liikeuforever</a></p>
-                <p><strong>邮箱:</strong> xuzihang829@outlook.com</p>
-                <p><strong>知乎:</strong> <a href="https://www.zhihu.com/people/mu-xin-xin-69-83" target="_blank">个人主页</a></p>
-            </div>
-        </div>
-
-        <div class="content-section">
-            <h3 class="section-title">教育背景</h3>
-            <div class="education-item">
-                <strong>2023.09 - 至今</strong><br>
-                计算机科学与技术，计算机与人工智能学院，西南交通大学（研究生）
-            </div>
-            <div class="education-item">
-                <strong>2019.09 - 2023.06</strong><br>
-                计算机科学与技术，计算机与人工智能学院，西南交通大学（本科）
-            </div>
-        </div>
-
-        <div class="content-section">
-            <h3 class="section-title">研究兴趣</h3>
-            <div class="section-content">
-                <p>数据库、搜广推链路、分布式存储</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 荣誉页面 -->
-    <div id="awards" class="page-content">
-        <h2 class="section-title">竞赛奖项</h2>
-        
-        <ul class="awards-list">
-            <li>
-                <span class="award-name">ICPC四川省大学生程序设计竞赛</span>
-                <span class="award-level">金奖</span> • <span class="award-year">2022年</span>
-            </li>
-            <li>
-                <span class="award-name">ICPC国际大学生程序设计竞赛（杭州站）</span>
-                <span class="award-level">铜奖</span> • <span class="award-year">2022年</span>
-            </li>
-            <li>
-                <span class="award-name">CCPC中国大学生程序设计竞赛（绵阳站）</span>
-                <span class="award-level">铜奖</span> • <span class="award-year">2022年</span>
-            </li>
-            <li>
-                <span class="award-name">全国大学生数学建模竞赛</span>
-                <span class="award-level">二等奖</span> • <span class="award-year">2021年</span>
-            </li>
-            <li>
-                <span class="award-name">中国大学生服务外包创新创业大赛</span>
-                <span class="award-level">二等奖</span> • <span class="award-year">2022年</span>
-            </li>
-        </ul>
-    </div>
-
-    <!-- 页脚 -->
-    <footer class="footer">
-        <p>&copy; Xu ZiHang 2025. All Rights Reserved.</p>
-    </footer>
-
-    <script>
-        // 简单的页面切换功能
-        document.addEventListener('DOMContentLoaded', function() {
-            const navLinks = document.querySelectorAll('.nav-link');
-            const pageContents = document.querySelectorAll('.page-content');
-
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    const targetPage = this.getAttribute('data-page');
-                    
-                    // 移除所有活动状态
-                    navLinks.forEach(nav => nav.classList.remove('active'));
-                    pageContents.forEach(page => page.classList.remove('active'));
-                    
-                    // 添加活动状态
-                    this.classList.add('active');
-                    document.getElementById(targetPage).classList.add('active');
-                    
-                    // 滚动到顶部
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            });
-        });
-    </script>
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 </body>
 </html>
