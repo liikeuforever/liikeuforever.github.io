@@ -117,14 +117,15 @@
 }
 
 /* ==========================================================================
-   5-Logo Institutional Ribbon — Borderless, Single Row on Desktop
+   6-Logo Institutional Ribbon — Balanced 3x2 Desktop / 2x3 Mobile
    ========================================================================== */
 .affiliation-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 20px 34px;
+  justify-items: center;
+  gap: 24px 48px;
   margin: 56px 0 88px;
   padding: 8px 0;
 }
@@ -154,6 +155,7 @@
   flex-shrink: 0;
 }
 .affil-swjtu { height: 34px; }
+.affil-cqu { height: 32px; }
 .affil-wechat { height: 26px; }
 .affil-search { height: 25px; }
 .affil-jd { height: 26px; }
@@ -453,11 +455,16 @@
 @media (max-width: 640px) {
   .social-pills { gap: 9px; }
   .pill-btn { padding: 8px 14px; font-size: 0.86rem; }
-  .affiliation-bar { gap: 16px 22px; margin: 40px 0 60px; }
+  .affiliation-bar {
+    grid-template-columns: repeat(2, max-content);
+    gap: 18px 28px;
+    margin: 40px 0 60px;
+  }
   .affil-swjtu { height: 30px; }
+  .affil-cqu { height: 28px; }
   .affil-wechat, .affil-jd { height: 23px; }
   .affil-search { height: 22px; }
-  .affil-icity { height: 22px; }
+  .affil-icity { height: 21px; }
   .news-item { grid-template-columns: 1fr; gap: 2px; }
   .note-link, .honor-row { flex-direction: column; gap: 4px; }
 }
