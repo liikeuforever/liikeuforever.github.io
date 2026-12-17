@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Xu ZiHang Homepage — Gallery-Minimal Editorial Components & WeChat Dialog
+   Xu ZiHang Homepage — Hero, Calibrated 6-Logo Wall, Sections & Dialog
    ========================================================================== */
 
 /* Hero */
@@ -17,7 +17,7 @@
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(2.55rem, 5.4vw, 3.3rem);
+  font-size: clamp(2.6rem, 5.4vw, 3.3rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -35,17 +35,24 @@
 .hero-motto {
   font-size: 0.94rem;
   color: var(--wx-green-text);
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   letter-spacing: 0.02em;
 }
 
 .hero-bio {
-  font-size: 1.03rem;
-  line-height: 1.92;
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.85;
   color: var(--ink-secondary);
 }
 
-.hero-bio p + p { margin-top: 16px; }
+.hero-bio p + p { margin-top: 18px; }
+
+.hero-bio .bio-lead {
+  font-size: 1.09375rem;
+  line-height: 1.8;
+  color: var(--ink-primary);
+}
 
 .hero-bio strong {
   color: var(--ink-primary);
@@ -55,11 +62,11 @@
 .hero-bio a,
 .news-body a {
   color: var(--wx-green-text);
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: underline;
-  text-decoration-color: rgba(7, 193, 96, 0.42);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.25px;
+  text-decoration-color: var(--wx-green-line);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
   transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
 }
 
@@ -69,42 +76,44 @@
   text-decoration-color: var(--wx-green-hover);
 }
 
-/* Tactile Pure-White Social Pills */
+/* Lightweight Social Pills (34px desktop -> subordinate to 44-50px Logo Wall) */
 .social-pills {
-  margin-top: 30px;
+  margin-top: 26px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 17px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 13px;
   border-radius: var(--radius-pill);
   background: #ffffff;
-  border: 1px solid var(--pill-border);
-  box-shadow: var(--shadow-pill);
-  color: var(--ink-primary);
+  border: 1px solid var(--hairline);
+  box-shadow: none;
+  color: var(--ink-secondary);
   font-family: var(--font-sans);
-  font-size: 0.89rem;
+  font-size: 0.84rem;
   font-weight: 500;
+  line-height: 1.4;
   cursor: pointer;
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
 }
 
 .pill-btn img,
 .pill-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
 }
 
 .pill-btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   border-color: var(--wx-green-line);
   box-shadow: var(--shadow-pill-hover);
   color: var(--wx-green-text);
@@ -117,28 +126,28 @@
 }
 
 /* ==========================================================================
-   6-Logo Institutional Ribbon — Balanced 3x2 Desktop / 2x3 Mobile
+   6-Logo Institutional Wall — Optical-Area Calibrated, Full-Width 3x2 Grid
    ========================================================================== */
 .affiliation-bar {
   display: grid;
-  grid-template-columns: repeat(3, max-content);
-  justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   justify-items: center;
-  gap: 24px 48px;
-  margin: 56px 0 88px;
-  padding: 8px 0;
+  gap: 28px 24px;
+  margin: 48px 0 72px;
+  padding: 0;
 }
 
 .affil-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  max-width: 100%;
   color: var(--ink-primary);
   font-family: var(--font-cn);
-  font-size: 0.94rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
   transition: transform 0.24s var(--ease), opacity 0.24s var(--ease);
 }
 
@@ -150,33 +159,35 @@
 
 .affil-icon {
   width: auto;
+  max-width: 100%;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
 }
-.affil-swjtu { height: 34px; }
-.affil-cqu { height: 32px; }
-.affil-wechat { height: 26px; }
-.affil-search { height: 25px; }
-.affil-jd { height: 26px; }
-.affil-icity { height: 25px; }
+.affil-wechat { height: 44px; }
+.affil-search { height: 50px; }
+.affil-swjtu { height: 48px; }
+.affil-cqu { height: 46px; }
+.affil-jd { height: 38px; }
+.affil-icity { height: 30px; }
 
 /* ==========================================================================
-   News — Pure Typographic Rows
+   News — Date Axis (No Box Clutter)
    ========================================================================== */
 .news-list { list-style: none; }
 
 .news-item {
   display: grid;
-  grid-template-columns: 74px 1fr;
-  gap: 18px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
   align-items: baseline;
-  padding: 11px 0;
+  padding-bottom: 16px;
 }
+.news-item:last-child { padding-bottom: 0; }
 
 .news-date {
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.84375rem;
   font-weight: 500;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
@@ -184,7 +195,7 @@
 }
 
 .news-body {
-  font-size: 0.97rem;
+  font-size: 0.96rem;
   color: var(--ink-secondary);
   line-height: 1.72;
 }
@@ -195,7 +206,7 @@
 }
 
 /* ==========================================================================
-   Publications — Open Editorial Rows
+   Publications — Prominent 19px Titles + Restrained Metadata
    ========================================================================== */
 .pub-list {
   display: flex;
@@ -203,15 +214,20 @@
 }
 
 .pub-row {
-  padding: 22px 0;
+  padding-top: 26px;
+  margin-top: 26px;
   border-top: 1px solid var(--hairline);
 }
-.pub-row:first-child { padding-top: 4px; border-top: none; }
+.pub-row:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
 
 .pub-venue-line {
-  font-size: 0.85rem;
+  font-size: 0.84375rem;
   font-weight: 600;
-  color: var(--wx-green-text);
+  color: var(--ink-secondary);
   margin-bottom: 6px;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
@@ -224,16 +240,16 @@
 }
 
 .pub-title {
-  font-size: 1.08rem;
+  font-size: 1.1875rem;
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.42;
   color: var(--ink-primary);
-  margin-bottom: 6px;
-  letter-spacing: -0.01em;
+  margin-bottom: 7px;
+  letter-spacing: -0.015em;
 }
 
 .pub-authors {
-  font-size: 0.91rem;
+  font-size: 0.90625rem;
   color: var(--ink-secondary);
   margin-bottom: 10px;
 }
@@ -241,7 +257,6 @@
 .pub-authors strong {
   color: var(--ink-primary);
   font-weight: 600;
-  border-bottom: 1.5px solid var(--wx-green);
 }
 
 .pub-links {
@@ -249,7 +264,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .text-action {
@@ -257,7 +272,7 @@
   border: none;
   padding: 0;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--wx-green-text);
   cursor: pointer;
@@ -323,24 +338,24 @@
 }
 
 /* ==========================================================================
-   Notes & Honors — Whisper-Clean Rows
+   Notes (Hairline Clickable Rows) & Honors (Compact Borderless Ledger)
    ========================================================================== */
 .clean-list { list-style: none; }
 
-.clean-row { border-top: 1px solid var(--hairline); }
-.clean-row:first-child { border-top: none; }
+.note-row { border-top: 1px solid var(--hairline); }
+.note-row:first-child { border-top: none; }
+.note-row:first-child .note-link { padding-top: 2px; }
 
 .note-link {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  padding: 14px 0;
+  padding: 13px 0;
   color: var(--ink-primary);
   font-weight: 400;
 }
-.note-link:hover .note-title,
-.note-link:hover .note-meta { color: var(--wx-green-text); }
+.note-link:hover .note-title { color: var(--wx-green-text); }
 
 .note-title {
   font-size: 0.96rem;
@@ -351,22 +366,29 @@
 }
 
 .note-meta {
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.84375rem;
   color: var(--ink-muted);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: color 0.18s var(--ease);
 }
+
+.note-arrow {
+  color: var(--wx-green-text);
+  transition: transform 0.18s var(--ease);
+}
+.note-link:hover .note-arrow { transform: translate(2px, -2px); }
 
 .honor-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--hairline);
+  padding: 9px 0;
 }
-.honor-row:first-child { border-top: none; }
+.honor-row:first-child { padding-top: 2px; }
 .honor-name { font-size: 0.95rem; color: var(--ink-primary); }
 
 .honor-meta {
@@ -374,15 +396,15 @@
   align-items: baseline;
   gap: 14px;
   flex-shrink: 0;
-  font-size: 0.86rem;
+  font-size: 0.84375rem;
   font-variant-numeric: tabular-nums;
 }
 .honor-award { color: var(--ink-secondary); font-weight: 500; }
-.honor-award.is-gold { color: var(--wx-green-text); font-weight: 600; }
+.honor-award.is-gold { color: var(--ink-primary); font-weight: 600; }
 .honor-year { color: var(--ink-muted); }
 
 /* ==========================================================================
-   WeChat QR Native Dialog Modal (Pure White + Margin Auto Centering)
+   WeChat QR Native Dialog Modal
    ========================================================================== */
 .qr-dialog {
   margin: auto;
@@ -453,18 +475,19 @@
 }
 
 @media (max-width: 640px) {
-  .social-pills { gap: 9px; }
-  .pill-btn { padding: 8px 14px; font-size: 0.86rem; }
+  .pill-btn { min-height: 40px; padding: 8px 14px; font-size: 0.86rem; }
   .affiliation-bar {
-    grid-template-columns: repeat(2, max-content);
-    gap: 18px 28px;
-    margin: 40px 0 60px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+    margin: 36px 0 56px;
   }
-  .affil-swjtu { height: 30px; }
-  .affil-cqu { height: 28px; }
-  .affil-wechat, .affil-jd { height: 23px; }
-  .affil-search { height: 22px; }
-  .affil-icity { height: 21px; }
+  .affil-item { font-size: 0.9375rem; gap: 6px; }
+  .affil-wechat { height: 36px; }
+  .affil-search { height: 40px; }
+  .affil-swjtu { height: 40px; }
+  .affil-cqu { height: 38px; }
+  .affil-jd { height: 31px; }
+  .affil-icity { height: 24px; }
   .news-item { grid-template-columns: 1fr; gap: 2px; }
   .note-link, .honor-row { flex-direction: column; gap: 4px; }
 }
