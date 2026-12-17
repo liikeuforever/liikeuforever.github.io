@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Xu ZiHang Homepage — Pure White × WeChat Green × Swiss Editorial Rail
+   Zihang Xu Homepage — Pure White × WeChat Green × Swiss Editorial Rail
    Typography: Newsreader (Name) & Inter (Latin/Digits) + PingFang SC (CJK)
    ========================================================================== */
 
@@ -14,11 +14,11 @@
 
 @font-face {
   font-family: 'NewsreaderLatin';
-  src: url('../fonts/newsreader-name.woff2') format('woff2');
+  src: url('../fonts/newsreader-zihang.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+20, U+48, U+58, U+5A, U+61, U+67, U+69, U+6E, U+75;
+  unicode-range: U+20, U+58, U+5A, U+61, U+67-69, U+6E, U+75;
 }
 
 :root {

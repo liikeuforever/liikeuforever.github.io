@@ -109,7 +109,7 @@
     function apply(lang, persist) {
       current = lang === 'en' ? 'en' : 'zh';
       document.documentElement.lang = current === 'en' ? 'en' : 'zh-CN';
-      document.title = current === 'en' ? 'Zihang Xu | 徐梓航' : 'Xu ZiHang | 徐梓航';
+      document.title = 'Zihang Xu | 徐梓航';
 
       textNodes.forEach(el => {
         const key = el.dataset.i18n;
