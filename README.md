@@ -27,5 +27,6 @@ Personal homepage for **Xu ZiHang (徐梓航 / DenjiXu)** — live at [blog.denj
     │   ├── inter-latin.woff2     # Self-hosted Inter (Latin + numerals)
     │   └── newsreader-name.woff2 # Subsetted Newsreader (4 KB, display name)
     └── js/
-        └── app.js                # ScrollSpy, native QR dialog, BibTeX drawer & copy
+        ├── app.js                # ScrollSpy, native QR dialog, BibTeX drawer & copy
+        └── i18n.js               # Bilingual ZH/EN switcher (?lang=en & localStorage)
 ```

@@ -87,13 +87,13 @@ a:focus-visible, button:focus-visible {
 }
 
 /* ==========================================================================
-   Centered Floating Pill Navigation
+   Centered Floating Pill Navigation + Subtle Right-Aligned Lang Switch
    ========================================================================== */
 .page-nav-wrap {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 14px 16px;
+  padding: 14px 0;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
@@ -105,12 +105,58 @@ a:focus-visible, button:focus-visible {
   border-bottom-color: var(--hairline);
 }
 
+.page-nav-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
 .page-nav {
+  grid-column: 2;
+  justify-self: center;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.lang-switch {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.lang-switch:hover {
+  color: var(--wx-green-text);
+  background: var(--bg-subtle);
+}
+.lang-switch .lang-opt.is-current {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+.lang-switch:hover .lang-opt.is-current {
+  color: var(--wx-green-text);
+}
+.lang-switch .lang-sep {
+  opacity: 0.4;
 }
 
 .nav-pill {
@@ -210,9 +256,19 @@ a:focus-visible, button:focus-visible {
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 640px) {
+  .page-nav-wrap { padding: 10px 0; }
+  .page-nav-inner {
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .page-nav { gap: 2px; justify-content: flex-start; flex-wrap: nowrap; }
+  .nav-pill { padding: 5px 9px; font-size: 0.8125rem; }
+  .lang-switch { padding: 4px 7px; font-size: 0.78rem; flex-shrink: 0; }
   .container { padding: 40px 20px 36px; }
   .section { scroll-margin-top: var(--nav-offset, 96px); }
-  .nav-pill { padding: 5px 12px; font-size: 0.84rem; }
   .site-footer { padding: 24px 20px 40px; flex-direction: column; align-items: flex-start; }
 }
 
