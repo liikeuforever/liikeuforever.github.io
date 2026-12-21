@@ -404,6 +404,10 @@
 .honor-year { color: var(--ink-muted); }
 
 /* Friends */
+.friend-list {
+  display: grid;
+  gap: 22px;
+}
 .friend-header {
   display: flex;
   flex-wrap: wrap;

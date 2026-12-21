@@ -43,6 +43,9 @@
     'friends.zhengLi.name': 'Zheng Li',
     'friends.zhengLi.affiliation': 'PhD student in computer\u00a0science at Chongqing University',
     'friends.zhengLi.bio': 'Zheng studies spatiotemporal data management and compression. We coauthored the paper introducing CoST, an algorithm for compressing trajectory streams.',
+    'friends.huajunHe.name': 'Huajun He',
+    'friends.huajunHe.affiliation': 'Distinguished Associate Research\u00a0Fellow at Southwest Jiaotong University',
+    'friends.huajunHe.bio': 'Huajun studies spatiotemporal data management and memory systems for AI\u00a0agents. We coauthored the papers on TMan\u00a0and\u00a0CoST.',
     'dialog.title': 'WeChat',
   };
 
