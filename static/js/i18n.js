@@ -45,7 +45,7 @@
     'friends.huajunHe.bio': 'Dr. He studies distributed spatiotemporal data management, vector indexing, and memory systems for AI\u00a0agents. He mentored me on the TMan project and later gave me invaluable guidance on CoST.',
     'friends.zhengLi.name': 'Zheng Li',
     'friends.zhengLi.affiliation': 'PhD student in computer\u00a0science at Chongqing University',
-    'friends.zhengLi.bio': 'Zheng works on spatiotemporal data management and GPU-accelerated lossless compression of floating-point data. Our CoST paper presents an algorithm for compressing trajectory streams with a guaranteed error bound.',
+    'friends.zhengLi.bio': 'Zheng works on spatiotemporal data management and GPU-accelerated lossless compression of floating-point data. I’m especially grateful for his help with CoST during my time at Chongqing University.',
     'dialog.title': 'WeChat',
   };
 
