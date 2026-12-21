@@ -41,8 +41,8 @@
     'honor.6.name': 'SWJTU Outstanding Undergraduate Thesis',
     'honor.6.award': 'Top 1%',
     'friends.zhengLi.name': 'Zheng Li',
-    'friends.zhengLi.affiliation': 'PhD student, Chongqing University',
-    'friends.zhengLi.bio': 'Zheng studies spatiotemporal data management and data compression. We co-authored CoST, a paper on compressing streaming trajectories.',
+    'friends.zhengLi.affiliation': 'PhD student in computer\u00a0science at Chongqing University',
+    'friends.zhengLi.bio': 'Zheng studies spatiotemporal data management and compression. We coauthored the paper introducing CoST, an algorithm for compressing trajectory streams.',
     'dialog.title': 'WeChat',
   };
 

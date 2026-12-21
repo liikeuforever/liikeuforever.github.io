@@ -411,10 +411,12 @@
   gap: 2px 12px;
   font-size: 0.875rem;
   color: var(--ink-muted);
+  text-wrap: balance;
 }
 .friend-header a {
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  line-height: 1.45;
   white-space: nowrap;
 }
 .friend-bio {
