@@ -38,6 +38,8 @@
     'honor.5.award': 'National 2nd Prize',
     'honor.6.name': 'SWJTU Outstanding Undergraduate Thesis',
     'honor.6.award': 'Top 1%',
+    'footer.friends': 'Friends',
+    'footer.zhengLi': 'Zheng Li',
     'dialog.title': 'WeChat',
   };
 
