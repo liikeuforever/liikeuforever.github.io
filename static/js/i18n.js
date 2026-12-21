@@ -40,12 +40,12 @@
     'honor.5.award': 'National 2nd Prize',
     'honor.6.name': 'SWJTU Outstanding Undergraduate Thesis',
     'honor.6.award': 'Top 1%',
-    'friends.zhengLi.name': 'Zheng Li',
-    'friends.zhengLi.affiliation': 'PhD student in computer\u00a0science at Chongqing University',
-    'friends.zhengLi.bio': 'Zheng studies spatiotemporal data management and compression. We coauthored the paper introducing CoST, an algorithm for compressing trajectory streams.',
     'friends.huajunHe.name': 'Huajun He',
     'friends.huajunHe.affiliation': 'Distinguished Associate Research\u00a0Fellow at Southwest Jiaotong University',
-    'friends.huajunHe.bio': 'Huajun studies spatiotemporal data management and memory systems for AI\u00a0agents. We coauthored the papers on TMan\u00a0and\u00a0CoST.',
+    'friends.huajunHe.bio': 'Huajun studies distributed spatiotemporal data management, vector indexing, and memory systems for AI\u00a0agents. We coauthored the TMan and CoST papers and now collaborate on AI agent systems.',
+    'friends.zhengLi.name': 'Zheng Li',
+    'friends.zhengLi.affiliation': 'PhD student in computer\u00a0science at Chongqing University',
+    'friends.zhengLi.bio': 'Zheng works on spatiotemporal data management and GPU-accelerated lossless compression of floating-point data. Our CoST paper presents an algorithm for compressing trajectory streams with a guaranteed error bound.',
     'dialog.title': 'WeChat',
   };
 

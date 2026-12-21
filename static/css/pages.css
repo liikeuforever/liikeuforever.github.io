@@ -406,7 +406,7 @@
 /* Friends */
 .friend-list {
   display: grid;
-  gap: 22px;
+  gap: 36px;
 }
 .friend-header {
   display: flex;
