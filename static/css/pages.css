@@ -403,6 +403,27 @@
 .honor-award.is-gold { color: var(--ink-primary); font-weight: 600; }
 .honor-year { color: var(--ink-muted); }
 
+/* Friends */
+.friend-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.friend-header a {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.friend-bio {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
 /* ==========================================================================
    WeChat QR Native Dialog Modal
    ========================================================================== */

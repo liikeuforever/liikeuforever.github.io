@@ -34,14 +34,18 @@
       header?.classList.toggle('is-scrolled', window.scrollY > 12);
       if (lockTimer != null || !sections.length) return;
 
+      const offset = headerOffset();
       const atBottom = window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
       if (atBottom) {
-        activate(sections[sections.length - 1].id);
+        // Short sections near the footer can share the same scroll position.
+        const target = sections.find(section => '#' + section.id === window.location.hash);
+        const visible = target && target.getBoundingClientRect().top >= offset - 1;
+        activate(visible ? target.id : sections[sections.length - 1].id);
         return;
       }
 
-      const threshold = headerOffset() + 1;
+      const threshold = offset + 1;
       let current = sections[0];
       for (const section of sections) {
         if (section.getBoundingClientRect().top > threshold) break;

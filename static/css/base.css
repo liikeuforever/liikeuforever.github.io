@@ -255,7 +255,7 @@ a:focus-visible, button:focus-visible {
 .toast[hidden] { display: none; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .page-nav-wrap { padding: 10px 0; }
   .page-nav-inner {
     padding: 0 14px;
@@ -267,6 +267,20 @@ a:focus-visible, button:focus-visible {
   .page-nav { gap: 2px; justify-content: flex-start; flex-wrap: nowrap; }
   .nav-pill { padding: 5px 9px; font-size: 0.8125rem; }
   .lang-switch { padding: 4px 7px; font-size: 0.78rem; flex-shrink: 0; }
+}
+
+@media (max-width: 460px) {
+  .page-nav-inner { padding: 0 8px; }
+  .page-nav { flex: 1; gap: 0; }
+  .nav-pill { flex: 1 0 auto; padding-inline: 0; text-align: center; }
+  .lang-switch { gap: 3px; padding-inline: 4px; }
+}
+
+@media (max-width: 360px) {
+  .nav-pill { font-size: 0.75rem; }
+}
+
+@media (max-width: 640px) {
   .container { padding: 40px 20px 36px; }
   .section { scroll-margin-top: var(--nav-offset, 96px); }
   .site-footer { padding: 24px 20px 40px; flex-direction: column; align-items: flex-start; }

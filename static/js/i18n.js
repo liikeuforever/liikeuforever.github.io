@@ -9,6 +9,7 @@
     'nav.publications': 'Papers',
     'nav.notes': 'Notes',
     'nav.honors': 'Honors',
+    'nav.friends': 'Friends',
     'hero.motto': "Well, let's eat first.",
     'social.zhihu': 'Zhihu',
     'affil.wechat': 'WeChat',
@@ -20,6 +21,7 @@
     'heading.publications': 'Papers',
     'heading.notes': 'Notes',
     'heading.honors': 'Honors',
+    'heading.friends': 'Friends',
     'note.1': 'Tiny-LLM Week 1: Building an LLM from Scratch (Day 1)',
     'note.2': 'Mini-LSM: Building an LSM-Tree from 0 to 100',
     'note.3': 'Notes on B+Tree & LSM-Tree: A Survey',
@@ -38,8 +40,9 @@
     'honor.5.award': 'National 2nd Prize',
     'honor.6.name': 'SWJTU Outstanding Undergraduate Thesis',
     'honor.6.award': 'Top 1%',
-    'footer.friends': 'Friends',
-    'footer.zhengLi': 'Zheng Li',
+    'friends.zhengLi.name': 'Zheng Li',
+    'friends.zhengLi.affiliation': 'PhD student, Chongqing University',
+    'friends.zhengLi.bio': 'Zheng studies spatiotemporal data management and data compression. We co-authored CoST, a paper on compressing streaming trajectories.',
     'dialog.title': 'WeChat',
   };
 
