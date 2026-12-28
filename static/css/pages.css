@@ -1,56 +1,109 @@
 /* ==========================================================================
-   Zihang Xu Homepage — Hero, Calibrated 6-Logo Wall, Sections & Dialog
+   Zihang Xu Homepage — Hero, Quiet Monochrome Affiliations, Sections & Dialog
    ========================================================================== */
+
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
 /* Hero */
 .hero-section {
   scroll-margin-top: var(--nav-offset, 84px);
 }
 
+.hero-title-row,
+.hero-motto-wrap,
+.hero-bio,
+.social-pills,
+.affiliation-bar {
+  animation: editorial-rise 0.46s var(--ease) both;
+}
+.hero-motto-wrap { animation-delay: 45ms; }
+.hero-bio { animation-delay: 90ms; }
+.social-pills { animation-delay: 135ms; }
+.affiliation-bar { animation-delay: 180ms; }
+
 .hero-title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.4vw, 3.3rem);
+  font-size: clamp(2.5rem, 5.2vw, 3.2rem);
   font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
   color: var(--ink-primary);
 }
 
 .hero-cn {
   font-family: var(--font-cn);
-  font-size: clamp(1.45rem, 3vw, 1.75rem);
+  font-size: clamp(1.38rem, 2.8vw, 1.68rem);
   font-weight: 400;
   color: var(--ink-muted);
   letter-spacing: 0.06em;
 }
 
+.hero-motto-wrap {
+  margin-bottom: 20px;
+}
+
 .hero-motto {
+  display: inline-block;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
   font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--wx-green-text);
-  margin-bottom: 22px;
   letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 0.18s var(--ease), opacity 0.18s var(--ease), transform 0.16s var(--ease);
+}
+.hero-motto:hover {
+  color: var(--wx-green-hover);
+}
+.hero-motto:active {
+  transform: scale(0.985);
 }
 
 .hero-bio {
   max-width: 680px;
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: 0.985rem;
+  line-height: 1.82;
   color: var(--ink-secondary);
+  text-wrap: pretty;
 }
 
-.hero-bio p + p { margin-top: 18px; }
+.hero-bio p + p { margin-top: 14px; }
 
 .hero-bio .bio-lead {
-  font-size: 1.09375rem;
-  line-height: 1.8;
+  font-size: 1.0625rem;
+  line-height: 1.78;
   color: var(--ink-primary);
 }
 
@@ -59,26 +112,29 @@
   font-weight: 600;
 }
 
+/* Quiet editorial prose links: calm ink underline -> WeChat green on hover */
 .hero-bio a,
-.news-body a {
-  color: var(--wx-green-text);
+.news-body a,
+.pub-authors a {
+  color: var(--ink-primary);
   font-weight: 400;
   text-decoration: underline;
-  text-decoration-color: var(--wx-green-line);
-  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-faint);
+  text-underline-offset: 3.5px;
   text-decoration-thickness: 1px;
   transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
 }
 
 .hero-bio a:hover,
-.news-body a:hover {
-  color: var(--wx-green-hover);
-  text-decoration-color: var(--wx-green-hover);
+.news-body a:hover,
+.pub-authors a:hover {
+  color: var(--wx-green-text);
+  text-decoration-color: var(--wx-green-text);
 }
 
-/* Lightweight Social Pills (34px desktop -> subordinate to 44-50px Logo Wall) */
+/* Lightweight Social Pills */
 .social-pills {
-  margin-top: 26px;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -91,8 +147,8 @@
   min-height: 34px;
   padding: 6px 13px;
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  border: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  border: 1px solid var(--pill-border);
   box-shadow: none;
   color: var(--ink-secondary);
   font-family: var(--font-sans);
@@ -100,7 +156,7 @@
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
 
 .pill-btn img,
@@ -110,6 +166,16 @@
   object-fit: contain;
   flex-shrink: 0;
   display: block;
+  opacity: 0.88;
+  transition: opacity 0.18s var(--ease);
+}
+
+.pill-icon-accent {
+  color: var(--wx-green);
+}
+
+[data-theme='dark'] .pill-icon-mono {
+  filter: invert(1);
 }
 
 .pill-btn:hover {
@@ -119,6 +185,11 @@
   color: var(--wx-green-text);
 }
 
+.pill-btn:hover img,
+.pill-btn:hover svg {
+  opacity: 1;
+}
+
 .pill-btn.is-copied {
   background: var(--bg-mint);
   border-color: var(--wx-green);
@@ -126,35 +197,40 @@
 }
 
 /* ==========================================================================
-   6-Logo Institutional Wall — Optical-Area Calibrated, Full-Width 3x2 Grid
+   Compact Institutional Strip — Full-Color Icons, Symmetrically Framed Band
    ========================================================================== */
 .affiliation-bar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-items: center;
-  gap: 28px 24px;
-  margin: 48px 0 72px;
-  padding: 0;
+  justify-content: space-between;
+  gap: 14px 16px;
+  margin: 32px 0 36px;
+  padding: 22px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (min-width: 720px) {
+  .affiliation-bar {
+    margin: 32px 0 0;
+    padding: 24px 0;
+    border-bottom: none;
+  }
 }
 
 .affil-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: 100%;
-  color: var(--ink-primary);
+  color: var(--ink-secondary);
   font-family: var(--font-cn);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  transition: transform 0.24s var(--ease), opacity 0.24s var(--ease);
-}
-
-.affil-item:hover {
-  transform: translateY(-3px);
-  color: var(--ink-primary);
-  opacity: 0.88;
+  font-size: 0.90625rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
 }
 
 .affil-icon {
@@ -163,13 +239,28 @@
   object-fit: contain;
   display: block;
   flex-shrink: 0;
+  opacity: 0.94;
+  transition: opacity 0.2s var(--ease), filter 0.2s var(--ease);
 }
-.affil-wechat { height: 44px; }
-.affil-search { height: 50px; }
-.affil-swjtu { height: 48px; }
-.affil-cqu { height: 46px; }
-.affil-jd { height: 38px; }
-.affil-icity { height: 30px; }
+
+[data-theme='dark'] .affil-swjtu {
+  filter: brightness(2.5) saturate(1.15);
+}
+
+.affil-item:hover {
+  color: var(--ink-primary);
+}
+
+.affil-item:hover .affil-icon {
+  opacity: 1;
+}
+
+.affil-wechat { height: 22px; }
+.affil-search { height: 24px; }
+.affil-swjtu { height: 25px; }
+.affil-cqu { height: 24px; }
+.affil-jd { height: 22px; }
+.affil-icity { height: 23px; }
 
 /* ==========================================================================
    News — Date Axis (No Box Clutter)
@@ -195,7 +286,7 @@
 }
 
 .news-body {
-  font-size: 0.96rem;
+  font-size: 0.955rem;
   color: var(--ink-secondary);
   line-height: 1.72;
 }
@@ -206,7 +297,7 @@
 }
 
 /* ==========================================================================
-   Publications — Prominent 19px Titles + Restrained Metadata
+   Publications — Prominent Titles + Restrained Metadata + Smooth BibTeX
    ========================================================================== */
 .pub-list {
   display: flex;
@@ -225,9 +316,9 @@
 }
 
 .pub-venue-line {
-  font-size: 0.84375rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: var(--wx-green-text);
   margin-bottom: 6px;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
@@ -240,9 +331,9 @@
 }
 
 .pub-title {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--ink-primary);
   margin-bottom: 7px;
   letter-spacing: -0.015em;
@@ -264,7 +355,18 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+}
+
+.pub-links a {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.pub-links a:hover {
+  color: var(--wx-green-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .text-action {
@@ -272,27 +374,42 @@
   border: none;
   padding: 0;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--wx-green-text);
+  color: var(--ink-secondary);
   cursor: pointer;
   transition: color 0.18s var(--ease);
 }
 .text-action:hover,
 .text-action[aria-expanded='true'] {
-  color: var(--wx-green-hover);
+  color: var(--wx-green-text);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .bibtex-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  transition: grid-template-rows 0.28s var(--ease), opacity 0.22s var(--ease), margin-top 0.28s var(--ease);
+}
+.bibtex-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
   margin-top: 14px;
+}
+
+.bibtex-drawer-inner {
+  overflow: hidden;
+}
+
+.bibtex-box {
   padding: 14px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--hairline);
   background: var(--bg-subtle);
 }
-.bibtex-drawer[hidden] { display: none; }
 
 .bibtex-head {
   display: flex;
@@ -313,13 +430,13 @@
   padding: 3px 10px;
   border-radius: 6px;
   border: 1px solid var(--pill-border);
-  background: #ffffff;
+  background: var(--bg-surface);
   color: var(--ink-secondary);
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.18s var(--ease);
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
 .copy-btn:hover,
 .copy-btn.is-copied {
@@ -338,7 +455,7 @@
 }
 
 /* ==========================================================================
-   Notes (Hairline Clickable Rows) & Honors (Compact Borderless Ledger)
+   Notes (Focus-Dimming Editorial Rows) & Honors (Compact Borderless Ledger)
    ========================================================================== */
 .clean-list { list-style: none; }
 
@@ -354,7 +471,15 @@
   padding: 13px 0;
   color: var(--ink-primary);
   font-weight: 400;
+  transition: opacity 0.22s var(--ease), color 0.18s var(--ease);
 }
+
+@media (hover: hover) {
+  .notes-list:has(.note-link:hover) .note-link:not(:hover) {
+    opacity: 0.42;
+  }
+}
+
 .note-link:hover .note-title { color: var(--wx-green-text); }
 
 .note-title {
@@ -368,18 +493,17 @@
 .note-meta {
   display: inline-flex;
   align-items: baseline;
-  gap: 5px;
-  font-size: 0.84375rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  letter-spacing: 0.01em;
   color: var(--ink-muted);
   white-space: nowrap;
   flex-shrink: 0;
+  transition: color 0.18s var(--ease);
 }
-
-.note-arrow {
-  color: var(--wx-green-text);
-  transition: transform 0.18s var(--ease);
+.note-link:hover .note-meta {
+  color: var(--ink-secondary);
 }
-.note-link:hover .note-arrow { transform: translate(2px, -2px); }
 
 .honor-row {
   display: flex;
@@ -401,12 +525,16 @@
 }
 .honor-award { color: var(--ink-secondary); font-weight: 500; }
 .honor-award.is-gold { color: var(--ink-primary); font-weight: 600; }
-.honor-year { color: var(--ink-muted); }
+.honor-year {
+  color: var(--ink-muted);
+  min-width: 2.6em;
+  text-align: right;
+}
 
 /* Friends */
 .friend-list {
   display: grid;
-  gap: 36px;
+  gap: 32px;
 }
 .friend-header {
   display: flex;
@@ -418,14 +546,24 @@
   text-wrap: balance;
 }
 .friend-header a {
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.45;
+  color: var(--ink-primary);
   white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.18s var(--ease);
+}
+.friend-header a:hover {
+  color: var(--wx-green-text);
+  text-decoration: underline;
+  text-decoration-color: var(--wx-green-line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 .friend-bio {
-  margin-top: 4px;
-  font-size: 0.95rem;
+  margin-top: 5px;
+  font-size: 0.945rem;
   color: var(--ink-secondary);
   text-wrap: pretty;
 }
@@ -438,18 +576,21 @@
   padding: 0;
   border: 1px solid var(--pill-border);
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--bg-surface);
   color: var(--ink-primary);
   width: min(336px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   overflow: auto;
-  box-shadow: 0 24px 60px -16px rgba(22, 24, 26, 0.24);
+  box-shadow: var(--shadow-dialog);
+}
+.qr-dialog[open] {
+  animation: dialog-in 0.24s var(--ease) both;
 }
 
 .qr-dialog::backdrop {
-  background: rgba(22, 24, 26, 0.34);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(14, 16, 17, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .qr-dialog-inner {
@@ -461,7 +602,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .qr-dialog-title {
@@ -491,30 +632,34 @@
 }
 .qr-dialog-close:focus-visible { border-radius: 50%; }
 
+.qr-frame {
+  display: inline-block;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 14px;
+}
+
 .qr-image {
   display: block;
   width: 100%;
-  max-width: 272px;
+  max-width: 256px;
   height: auto;
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: 8px;
   -webkit-touch-callout: default;
 }
 
 @media (max-width: 640px) {
   .pill-btn { min-height: 40px; padding: 8px 14px; font-size: 0.86rem; }
   .affiliation-bar {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 12px;
-    margin: 36px 0 56px;
+    justify-items: start;
+    gap: 14px 12px;
+    margin: 28px 0 36px;
+    padding: 20px 0;
   }
-  .affil-item { font-size: 0.9375rem; gap: 6px; }
-  .affil-wechat { height: 36px; }
-  .affil-search { height: 40px; }
-  .affil-swjtu { height: 40px; }
-  .affil-cqu { height: 38px; }
-  .affil-jd { height: 31px; }
-  .affil-icity { height: 24px; }
+  .affil-item { font-size: 0.875rem; gap: 8px; }
   .news-item { grid-template-columns: 1fr; gap: 2px; }
   .note-link, .honor-row { flex-direction: column; gap: 4px; }
 }

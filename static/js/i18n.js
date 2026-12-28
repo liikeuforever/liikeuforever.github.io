@@ -17,6 +17,7 @@
     'affil.swjtu': 'SWJTU',
     'affil.cqu': 'CQU',
     'affil.jd': 'JD.com',
+    'affil.icity': 'JD iCity',
     'heading.news': 'News',
     'heading.publications': 'Papers',
     'heading.notes': 'Notes',
@@ -147,6 +148,8 @@
         try { window.localStorage.setItem(STORAGE_KEY, current); } catch {}
         syncUrl(current);
       }
+
+      window.dispatchEvent(new CustomEvent('denji:langchange', { detail: { lang: current } }));
     }
 
     toggle.addEventListener('click', () => apply(current === 'zh' ? 'en' : 'zh', true));

@@ -4,7 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="徐梓航 (Zihang Xu / DenjiXu) 个人主页：现就职于腾讯微信（WXG）微信搜一搜，聚焦 Agentic Search、Agent Harness、GR 与 AI Infra；硕士毕业于西南交通大学，师从郑宇教授。">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FBFBFA">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('denji_site_theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0E1011');
+        }
+      } catch {}
+    })();
+  </script>
   <link rel="canonical" href="https://blog.denji.top/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://blog.denji.top/">
@@ -26,7 +38,9 @@
 <body>
   <header class="page-nav-wrap" data-header>
     <div class="page-nav-inner">
+      <a href="#about" class="nav-brand" data-nav-brand aria-label="回到顶部">Zihang Xu</a>
       <nav class="page-nav" aria-label="主导航">
+        <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
         <a href="#about" class="nav-pill is-active" data-nav-link="about" data-i18n="nav.about" aria-current="location">关于</a>
         <a href="#news" class="nav-pill" data-nav-link="news" data-i18n="nav.news">动态</a>
         <a href="#publications" class="nav-pill" data-nav-link="publications" data-i18n="nav.publications">论文</a>
@@ -34,11 +48,22 @@
         <a href="#honors" class="nav-pill" data-nav-link="honors" data-i18n="nav.honors">荣誉</a>
         <a href="#friends" class="nav-pill" data-nav-link="friends" data-i18n="nav.friends">友链</a>
       </nav>
-      <button type="button" class="lang-switch" data-lang-toggle aria-label="Switch to English">
-        <span class="lang-opt is-current" data-lang-opt="zh">中</span>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <span class="lang-opt" data-lang-opt="en">EN</span>
-      </button>
+      <div class="header-controls">
+        <button type="button" class="lang-switch" data-lang-toggle aria-label="Switch to English">
+          <span class="lang-opt is-current" data-lang-opt="zh">中</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+        <button type="button" class="theme-switch" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -49,7 +74,9 @@
         <h1 class="hero-name">Zihang Xu</h1>
         <span class="hero-cn">徐梓航</span>
       </div>
-      <p class="hero-motto" data-i18n="hero.motto">事已至此，先吃饭吧。</p>
+      <p class="hero-motto-wrap">
+        <button type="button" class="hero-motto" data-motto-trigger data-i18n="hero.motto">事已至此，先吃饭吧。</button>
+      </p>
 
       <div class="hero-bio">
         <p class="bio-lead" data-i18n-html="bio.p1">
@@ -65,9 +92,9 @@
 
       <div class="social-pills">
         <button type="button" class="pill-btn" data-copy-text="xuzihang829@outlook.com" data-copied-text="Copied" data-i18n-toast="email" data-toast-message="已复制邮箱：xuzihang829@outlook.com">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="3" stroke="#07C160" stroke-width="2"/>
-            <path d="M4.5 7L12 12.5L19.5 7" stroke="#07C160" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg class="pill-icon-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M4.5 7L12 12.5L19.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span data-copy-label>Email</span>
         </button>
@@ -83,7 +110,7 @@
         </a>
 
         <a href="https://github.com/liikeuforever" class="pill-btn" target="_blank" rel="noopener noreferrer">
-          <img src="static/assets/logos/github.svg" alt="" width="15" height="15">
+          <img class="pill-icon-mono" src="static/assets/logos/github.svg" alt="" width="15" height="15">
           <span>GitHub</span>
         </a>
 
@@ -97,32 +124,33 @@
     <!-- ==================== Affiliations ==================== -->
     <div class="affiliation-bar" role="group" aria-label="求学与工作机构">
       <a href="https://weixin.qq.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="微信 / WeChat">
-        <img src="static/assets/logos/wechat.svg" alt="WeChat" class="affil-icon affil-wechat" width="44" height="44">
+        <img src="static/assets/logos/wechat.svg" alt="" class="affil-icon affil-wechat" width="20" height="20">
         <span data-i18n="affil.wechat">微信</span>
       </a>
 
       <a href="https://weixin.qq.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="微信搜一搜 / WeChat Search">
-        <img src="static/assets/logos/wechat-search.svg" alt="WeChat Search" class="affil-icon affil-search" width="50" height="50">
+        <img src="static/assets/logos/wechat-search.svg" alt="" class="affil-icon affil-search" width="21" height="21">
         <span data-i18n="affil.search">微信搜一搜</span>
       </a>
 
       <a href="https://www.swjtu.edu.cn/" class="affil-item" target="_blank" rel="noopener noreferrer" title="西南交通大学 / Southwest Jiaotong University">
-        <img src="static/assets/logos/swjtu.png" alt="Southwest Jiaotong University" class="affil-icon affil-swjtu" width="39" height="48">
+        <img src="static/assets/logos/swjtu.png" alt="" class="affil-icon affil-swjtu" width="18" height="22">
         <span data-i18n="affil.swjtu">西南交通大学</span>
       </a>
 
       <a href="https://www.cqu.edu.cn/" class="affil-item" target="_blank" rel="noopener noreferrer" title="重庆大学 / Chongqing University">
-        <img src="static/assets/logos/cqu.png" alt="Chongqing University" class="affil-icon affil-cqu" width="46" height="46">
+        <img src="static/assets/logos/cqu.png" alt="" class="affil-icon affil-cqu" width="21" height="21">
         <span data-i18n="affil.cqu">重庆大学</span>
       </a>
 
       <a href="https://www.jd.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="京东 / JD.com">
-        <img src="static/assets/logos/jd.svg" alt="JD.com" class="affil-icon affil-jd" width="38" height="38">
+        <img src="static/assets/logos/jd.svg" alt="" class="affil-icon affil-jd" width="19" height="19">
         <span data-i18n="affil.jd">京东</span>
       </a>
 
       <a href="https://icity.jd.com/" class="affil-item" target="_blank" rel="noopener noreferrer" title="京东智能城市 / JD iCity">
-        <img src="static/assets/logos/jd-icity.png" alt="JD iCity" class="affil-icon affil-icity" width="173" height="30">
+        <img src="static/assets/logos/jd-icity-mark.png" alt="" class="affil-icon affil-icity" width="19" height="21">
+        <span data-i18n="affil.icity">京东智能城市</span>
       </a>
     </div>
 
@@ -163,22 +191,26 @@
           <h3 class="pub-title">CoST: An Efficient and Error-Bounded Compression Algorithm for Streaming Trajectories</h3>
           <p class="pub-authors"><strong>Zihang Xu</strong>, Qinqin Zhou, <a href="https://lizhzz.github.io/" target="_blank" rel="noopener noreferrer">Zheng Li</a>, Ruiyuan Li, <a href="https://huajunge.github.io/academicpages/" target="_blank" rel="noopener noreferrer">Huajun He</a>, Yu Zheng</p>
           <div class="pub-links">
-            <a href="https://doi.org/10.1109/WOWMOM69805.2026.00023" target="_blank" rel="noopener noreferrer">DOI ↗</a>
-            <a href="https://github.com/liikeuforever/CoST_traj" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            <a href="https://doi.org/10.1109/WOWMOM69805.2026.00023" target="_blank" rel="noopener noreferrer">DOI</a>
+            <a href="https://github.com/liikeuforever/CoST_traj" target="_blank" rel="noopener noreferrer">Code</a>
             <button type="button" class="text-action" data-bibtex-toggle="bibtex-cost" aria-expanded="false" aria-controls="bibtex-cost">BibTeX</button>
           </div>
-          <div id="bibtex-cost" class="bibtex-drawer" data-bibtex-drawer hidden>
-            <div class="bibtex-head">
-              <span class="bibtex-label">BibTeX</span>
-              <button type="button" class="copy-btn" data-copy-target="bibtex-cost-code" data-copied-text="Copied" data-i18n-toast="cost" data-toast-message="已复制 CoST BibTeX">Copy</button>
-            </div>
-            <pre class="bibtex-code"><code id="bibtex-cost-code">@inproceedings{xu2026cost,
+          <div id="bibtex-cost" class="bibtex-drawer" data-bibtex-drawer aria-hidden="true" inert>
+            <div class="bibtex-drawer-inner">
+              <div class="bibtex-box">
+                <div class="bibtex-head">
+                  <span class="bibtex-label">BibTeX</span>
+                  <button type="button" class="copy-btn" data-copy-target="bibtex-cost-code" data-copied-text="Copied" data-i18n-toast="cost" data-toast-message="已复制 CoST BibTeX">Copy</button>
+                </div>
+                <pre class="bibtex-code"><code id="bibtex-cost-code">@inproceedings{xu2026cost,
   title     = {CoST: An Efficient and Error-Bounded Compression Algorithm for Streaming Trajectories},
   author    = {Xu, Zihang and Zhou, Qinqin and Li, Zheng and Li, Ruiyuan and He, Huajun and Zheng, Yu},
   booktitle = {2026 IEEE 27th International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)},
   doi       = {10.1109/WOWMOM69805.2026.00023},
   year      = {2026}
 }</code></pre>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -187,15 +219,17 @@
           <h3 class="pub-title">TMan: A High-Performance Trajectory Data Management System Based on Key-Value Stores</h3>
           <p class="pub-authors"><a href="https://huajunge.github.io/academicpages/" target="_blank" rel="noopener noreferrer">Huajun He</a>, <strong>Zihang Xu</strong>, Ruiyuan Li, Jie Bao, Tianrui Li, Yu Zheng</p>
           <div class="pub-links">
-            <a href="https://doi.org/10.1109/ICDE60146.2024.00376" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            <a href="https://doi.org/10.1109/ICDE60146.2024.00376" target="_blank" rel="noopener noreferrer">DOI</a>
             <button type="button" class="text-action" data-bibtex-toggle="bibtex-tman" aria-expanded="false" aria-controls="bibtex-tman">BibTeX</button>
           </div>
-          <div id="bibtex-tman" class="bibtex-drawer" data-bibtex-drawer hidden>
-            <div class="bibtex-head">
-              <span class="bibtex-label">BibTeX</span>
-              <button type="button" class="copy-btn" data-copy-target="bibtex-tman-code" data-copied-text="Copied" data-i18n-toast="tman" data-toast-message="已复制 TMan BibTeX">Copy</button>
-            </div>
-            <pre class="bibtex-code"><code id="bibtex-tman-code">@inproceedings{he2024tman,
+          <div id="bibtex-tman" class="bibtex-drawer" data-bibtex-drawer aria-hidden="true" inert>
+            <div class="bibtex-drawer-inner">
+              <div class="bibtex-box">
+                <div class="bibtex-head">
+                  <span class="bibtex-label">BibTeX</span>
+                  <button type="button" class="copy-btn" data-copy-target="bibtex-tman-code" data-copied-text="Copied" data-i18n-toast="tman" data-toast-message="已复制 TMan BibTeX">Copy</button>
+                </div>
+                <pre class="bibtex-code"><code id="bibtex-tman-code">@inproceedings{he2024tman,
   title     = {TMan: A High-Performance Trajectory Data Management System Based on Key-Value Stores},
   author    = {He, Huajun and Xu, Zihang and Li, Ruiyuan and Bao, Jie and Li, Tianrui and Zheng, Yu},
   booktitle = {2024 IEEE 40th International Conference on Data Engineering (ICDE)},
@@ -203,6 +237,8 @@
   doi       = {10.1109/ICDE60146.2024.00376},
   year      = {2024}
 }</code></pre>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -212,41 +248,41 @@
     <section id="notes" class="section" data-spy-section="notes" aria-label="技术随笔">
       <h2 class="section-heading" data-i18n="heading.notes">随笔</h2>
 
-      <ul class="clean-list">
+      <ul class="clean-list notes-list">
         <li class="note-row">
           <a class="note-link" href="https://zhuanlan.zhihu.com/p/1925703288998823248" target="_blank" rel="noopener noreferrer">
             <span class="note-title" data-i18n="note.1">Tiny-LLM Week 1：从 0 到 1 构建 LLM 指北 Day 1</span>
-            <span class="note-meta">LLM Infra <span class="note-arrow" aria-hidden="true">↗</span></span>
+            <span class="note-meta">LLM Infra</span>
           </a>
         </li>
         <li class="note-row">
           <a class="note-link" href="https://www.zhihu.com/column/c_1849944523368718336" target="_blank" rel="noopener noreferrer">
             <span class="note-title" data-i18n="note.2">Mini-LSM：从 0 到 100 构建 LSM</span>
-            <span class="note-meta">Storage <span class="note-arrow" aria-hidden="true">↗</span></span>
+            <span class="note-meta">Storage</span>
           </a>
         </li>
         <li class="note-row">
           <a class="note-link" href="https://zhuanlan.zhihu.com/p/693363879" target="_blank" rel="noopener noreferrer">
             <span class="note-title" data-i18n="note.3">关于 B+Tree、LSM：A Survey 的一些笔记和思考</span>
-            <span class="note-meta">Storage <span class="note-arrow" aria-hidden="true">↗</span></span>
+            <span class="note-meta">Storage</span>
           </a>
         </li>
         <li class="note-row">
           <a class="note-link" href="https://zhuanlan.zhihu.com/p/691921305" target="_blank" rel="noopener noreferrer">
             <span class="note-title" data-i18n="note.4">Paxos 对比 Raft：《Paxos vs Raft》个人向解读</span>
-            <span class="note-meta">Consensus <span class="note-arrow" aria-hidden="true">↗</span></span>
+            <span class="note-meta">Consensus</span>
           </a>
         </li>
         <li class="note-row">
           <a class="note-link" href="https://zhuanlan.zhihu.com/p/691042932" target="_blank" rel="noopener noreferrer">
             <span class="note-title" data-i18n="note.5">Multi-Paxos 基础笔记</span>
-            <span class="note-meta">Consensus <span class="note-arrow" aria-hidden="true">↗</span></span>
+            <span class="note-meta">Consensus</span>
           </a>
         </li>
         <li class="note-row">
           <a class="note-link" href="https://zhuanlan.zhihu.com/p/690232462" target="_blank" rel="noopener noreferrer">
             <span class="note-title" data-i18n="note.6">Raft 算法的常见优化</span>
-            <span class="note-meta">Consensus <span class="note-arrow" aria-hidden="true">↗</span></span>
+            <span class="note-meta">Consensus</span>
           </a>
         </li>
       </ul>
@@ -308,8 +344,10 @@
   </main>
 
   <footer class="site-footer">
-    <span>&copy; 2026 Zihang Xu</span>
-    <span>blog.denji.top</span>
+    <div class="site-footer-inner">
+      <span>&copy; 2026 Zihang Xu</span>
+      <span>blog.denji.top</span>
+    </div>
   </footer>
 
   <dialog id="wechat-dialog" class="qr-dialog" data-dialog aria-labelledby="wechat-dialog-title">
@@ -322,7 +360,9 @@
           </svg>
         </button>
       </div>
-      <img class="qr-image" data-lazy-src="static/assets/wechat-qr.jpg" alt="徐梓航微信二维码，扫二维码添加为朋友" width="640" height="815">
+      <div class="qr-frame">
+        <img class="qr-image" data-lazy-src="static/assets/wechat-qr.jpg" alt="徐梓航微信二维码，扫二维码添加为朋友" width="640" height="815">
+      </div>
     </div>
   </dialog>
 
