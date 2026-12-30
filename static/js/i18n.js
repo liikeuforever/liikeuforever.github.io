@@ -15,7 +15,6 @@
     'affil.wechat': 'WeChat',
     'affil.search': 'WeChat Search',
     'affil.swjtu': 'SWJTU',
-    'affil.cqu': 'CQU',
     'affil.jd': 'JD.com',
     'affil.icity': 'JD iCity',
     'heading.figures': 'Figures',
@@ -55,7 +54,7 @@
     'friends.huajunHe.bio': 'Huajun studies distributed spatiotemporal data management, vector indexing, and memory systems for AI\u00a0agents. He mentored me on the TMan project and later gave me invaluable guidance on CoST.',
     'friends.zhengLi.name': 'Zheng Li',
     'friends.zhengLi.affiliation': 'PhD student in computer\u00a0science at Chongqing University',
-    'friends.zhengLi.bio': 'Zheng works on spatiotemporal data management and GPU-accelerated lossless compression of floating-point data. I’m especially grateful for his help with CoST during my time at Chongqing University.',
+    'friends.zhengLi.bio': 'Zheng works on spatiotemporal data management and GPU-accelerated lossless compression of floating-point data. I’m especially grateful for his help when working on CoST.',
     'dialog.title': 'WeChat',
   };
 
@@ -66,16 +65,12 @@
     'bio.p2':
       'As search shifts from single-turn retrieval toward multi-step reasoning and tool orchestration, latency, reliability, and evaluation under high-concurrency traffic become central challenges. Beyond base model capabilities, I focus on the engineering systems behind them, including context management, tool interfaces, evaluation pipelines, and co-designing Generative Retrieval (GR) with AI Infra so agent systems run reliably at scale.',
     'bio.p3':
-      'Previously, I completed my B.S. (Honors Program in Computer Science) and M.S. at <a href="https://www.swjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Southwest Jiaotong University</a>, advised by <a href="https://urban-computing.com/yuzheng" target="_blank" rel="noopener noreferrer">Prof. Yu Zheng</a>. From Jan 2025 to Jun 2026, I worked as a Research Assistant with <a href="https://www.kangry.net/blog/ruiyuanliCh" target="_blank" rel="noopener noreferrer">Assoc. Prof. Ruiyuan Li</a> at <a href="https://www.cqu.edu.cn/" target="_blank" rel="noopener noreferrer">Chongqing University</a>, and earlier interned at <a href="https://icity.jd.com/" target="_blank" rel="noopener noreferrer">JD Intelligent Cities Research</a>, researching large-scale spatio-temporal data management and trajectory compression. I also work on AI agent projects under the guidance of <a href="https://huajunge.github.io/academicpages/" target="_blank" rel="noopener noreferrer">Huajun He</a> at Southwest Jiaotong University.',
+      'Previously, I completed my B.S. (Honors Program in Computer Science) and M.S. at <a href="https://www.swjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Southwest Jiaotong University</a>, advised by <a href="https://urban-computing.com/yuzheng" target="_blank" rel="noopener noreferrer">Prof. Yu Zheng</a>, and interned at <a href="https://icity.jd.com/" target="_blank" rel="noopener noreferrer">JD Intelligent Cities Research</a>, researching large-scale spatio-temporal data management and trajectory compression. I also work on AI agent projects under the guidance of <a href="https://huajunge.github.io/academicpages/" target="_blank" rel="noopener noreferrer">Huajun He</a> at Southwest Jiaotong University.',
     'news.1':
-      'One manuscript submitted to <strong>VLDBJ</strong> (Under Review).',
-    'news.2':
       'Graduated with M.S. from SWJTU and joined <strong>Tencent WeChat Group (WXG) · WeChat Search</strong>, focusing on Agentic Search, GR, and AI Infra.',
-    'news.3':
+    'news.2':
       'First-author paper <strong>CoST</strong> published at <strong>IEEE WoWMoM 2026</strong> (CCF-C); code open-sourced on <a href="https://github.com/liikeuforever/CoST_traj" target="_blank" rel="noopener noreferrer">GitHub</a>.',
-    'news.4':
-      'Joined <a href="https://www.kangry.net/blog/ruiyuanliCh" target="_blank" rel="noopener noreferrer">Assoc. Prof. Ruiyuan Li</a>\'s group at <a href="https://www.cqu.edu.cn/" target="_blank" rel="noopener noreferrer">Chongqing University</a> as a Research Assistant (through Jun 2026), researching streaming trajectory compression and spatio-temporal data.',
-    'news.5':
+    'news.3':
       'Co-authored paper <strong>TMan</strong> published at <strong>IEEE ICDE 2024</strong> (CCF-A).',
   };
 
