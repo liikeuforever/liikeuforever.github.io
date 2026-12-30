@@ -487,12 +487,169 @@
     });
   }
 
+  function initFigureGallery() {
+    const dialog = document.querySelector('[data-figure-dialog]');
+    if (!dialog) return;
+
+    const FIGURES = [
+      {
+        index: '01',
+        src: 'static/assets/figures/01-coffee.webp',
+        zh: { title: '冰美式', caption: '事已至此，先喝口冰美式。', alt: '01 · 冰美式 3D 手办' },
+        en: { title: 'Coffee First', caption: 'Iced Americano before anything else.', alt: '01 · Coffee First 3D figurine' },
+      },
+      {
+        index: '02',
+        src: 'static/assets/figures/02-coding.webp',
+        zh: { title: '写代码', caption: '搜索链路、AI Infra 与安静写代码。', alt: '02 · 写代码 3D 手办' },
+        en: { title: 'Systems', caption: 'Agentic search, AI infra, and quiet debugging.', alt: '02 · Systems 3D figurine' },
+      },
+      {
+        index: '03',
+        src: 'static/assets/figures/03-noodles.webp',
+        zh: { title: '先吃饭吧', caption: '事已至此，先吃饭吧。', alt: '03 · 先吃饭吧 3D 手办' },
+        en: { title: 'Dinner First', caption: "Well, let's eat first.", alt: '03 · Dinner First 3D figurine' },
+      },
+    ];
+
+    const imgEl = dialog.querySelector('[data-figure-img]');
+    const indexEl = dialog.querySelector('[data-figure-index]');
+    const titleEl = dialog.querySelector('[data-figure-title]');
+    const captionEl = dialog.querySelector('[data-figure-caption]');
+    const countEl = dialog.querySelector('[data-figure-count]');
+    const prevBtn = dialog.querySelector('[data-figure-prev]');
+    const nextBtn = dialog.querySelector('[data-figure-next]');
+    const closeBtn = dialog.querySelector('[data-figure-close]');
+    const heroTrigger = document.querySelector('.hero-figure-btn');
+    const spread = document.querySelector('[data-figure-spread]');
+    const tiles = [...document.querySelectorAll('[data-figure-tile]')];
+    const refs = [...document.querySelectorAll('[data-figure-ref]')];
+
+    function setHoverFocus(idx) {
+      if (!spread) return;
+      const active = idx != null;
+      spread.classList.toggle('has-focus', active);
+      tiles.forEach(tile => tile.classList.toggle('is-linked', active && Number(tile.dataset.figureTile) === idx));
+      refs.forEach(ref => ref.classList.toggle('is-linked', active && Number(ref.dataset.figureRef) === idx));
+    }
+
+    tiles.forEach(tile => {
+      const idx = Number(tile.dataset.figureTile);
+      tile.addEventListener('pointerenter', () => setHoverFocus(idx));
+      tile.addEventListener('pointerleave', () => setHoverFocus(null));
+      tile.addEventListener('focus', () => setHoverFocus(idx));
+      tile.addEventListener('blur', () => setHoverFocus(null));
+    });
+
+    refs.forEach(ref => {
+      const idx = Number(ref.dataset.figureRef);
+      ref.addEventListener('pointerenter', () => setHoverFocus(idx));
+      ref.addEventListener('pointerleave', () => setHoverFocus(null));
+      ref.addEventListener('focus', () => setHoverFocus(idx));
+      ref.addEventListener('blur', () => setHoverFocus(null));
+    });
+
+    let current = 0;
+    let lastTrigger = null;
+
+    function isEn() {
+      return document.documentElement.lang === 'en';
+    }
+
+    function syncLabels() {
+      const en = isEn();
+      if (heroTrigger) {
+        const label = en ? 'View figure series' : '查看手办图鉴';
+        heroTrigger.setAttribute('aria-label', label);
+        heroTrigger.setAttribute('title', label);
+      }
+      closeBtn?.setAttribute('aria-label', en ? 'Close gallery' : '关闭图鉴');
+      prevBtn?.setAttribute('aria-label', en ? 'Previous figure' : '上一张');
+      nextBtn?.setAttribute('aria-label', en ? 'Next figure' : '下一张');
+      render();
+    }
+
+    function render() {
+      const item = FIGURES[current];
+      const text = isEn() ? item.en : item.zh;
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = text.alt;
+      }
+      if (indexEl) indexEl.textContent = item.index;
+      if (titleEl) titleEl.textContent = text.title;
+      if (captionEl) captionEl.textContent = text.caption;
+      if (countEl) countEl.textContent = `${current + 1} / ${FIGURES.length}`;
+    }
+
+    function step(delta) {
+      current = (current + delta + FIGURES.length) % FIGURES.length;
+      render();
+    }
+
+    function restoreFocus() {
+      if (dialog.hasAttribute('open')) return;
+      const trigger = lastTrigger;
+      lastTrigger = null;
+      trigger?.focus({ preventScroll: true });
+    }
+
+    function close() {
+      if (typeof dialog.close === 'function') dialog.close();
+      else {
+        dialog.removeAttribute('open');
+        restoreFocus();
+      }
+    }
+
+    function open(idx, trigger) {
+      current = Number.isInteger(idx) && idx >= 0 && idx < FIGURES.length ? idx : 0;
+      render();
+      lastTrigger = trigger || null;
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.hasAttribute('open')) dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+        closeBtn?.focus({ preventScroll: true });
+      }
+    }
+
+    document.querySelectorAll('[data-figure-open]').forEach(btn => {
+      btn.addEventListener('click', () => open(Number(btn.dataset.figureOpen), btn));
+    });
+
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
+    closeBtn?.addEventListener('click', close);
+    dialog.addEventListener('close', restoreFocus);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) close();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!dialog.hasAttribute('open')) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      } else if (event.key === 'Escape' && typeof dialog.showModal !== 'function') {
+        close();
+      }
+    });
+
+    window.addEventListener('denji:langchange', syncLabels);
+    syncLabels();
+  }
+
   function init() {
     const notify = createNotifier();
     initTheme();
     initNavigation();
     initDrawers();
     initDialogs();
+    initFigureGallery();
     initCopy(notify);
     initMottoEasterEgg(notify);
   }

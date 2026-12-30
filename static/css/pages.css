@@ -29,17 +29,64 @@
   scroll-margin-top: var(--nav-offset, 84px);
 }
 
-.hero-title-row,
-.hero-motto-wrap,
+.hero-header,
 .hero-bio,
 .social-pills,
 .affiliation-bar {
   animation: editorial-rise 0.46s var(--ease) both;
 }
-.hero-motto-wrap { animation-delay: 45ms; }
-.hero-bio { animation-delay: 90ms; }
-.social-pills { animation-delay: 135ms; }
-.affiliation-bar { animation-delay: 180ms; }
+.hero-bio { animation-delay: 60ms; }
+.social-pills { animation-delay: 110ms; }
+.affiliation-bar { animation-delay: 160ms; }
+
+.hero-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.hero-intro {
+  min-width: 0;
+}
+
+.hero-figure-btn {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid var(--pill-border);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.24s var(--ease), border-color 0.2s var(--ease), box-shadow 0.24s var(--ease);
+}
+
+.hero-figure-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.36s var(--ease), filter 0.24s var(--ease);
+}
+
+[data-theme='dark'] .hero-figure-btn img {
+  filter: brightness(0.94);
+}
+
+.hero-figure-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--wx-green-line);
+  box-shadow: var(--shadow-pill-hover);
+}
+
+.hero-figure-btn:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
 
 .hero-title-row {
   display: flex;
@@ -67,7 +114,7 @@
 }
 
 .hero-motto-wrap {
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .hero-motto {
@@ -261,6 +308,214 @@
 .affil-cqu { height: 24px; }
 .affil-jd { height: 22px; }
 .affil-icity { height: 23px; }
+
+/* ==========================================================================
+   Figures — Asymmetric Swiss Editorial Magazine Spread + Interactive Index
+   ========================================================================== */
+.figure-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.44fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.tile-coding {
+  grid-column: 1 / 3;
+}
+
+.tile-coffee {
+  grid-column: 3 / 4;
+}
+
+.tile-noodles {
+  grid-column: 1 / 2;
+}
+
+.figure-colophon {
+  grid-column: 2 / 4;
+  height: 266px;
+  padding: 20px 22px 18px;
+  border-radius: 15px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.figure-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 266px;
+  padding: 0;
+  border-radius: 15px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.24s var(--ease), box-shadow 0.28s var(--ease), opacity 0.24s var(--ease), transform 0.28s var(--ease);
+}
+
+.figure-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease), filter 0.28s var(--ease);
+}
+
+.figure-tile.is-landscape img {
+  object-position: 50% 56%;
+}
+
+.figure-tile.is-portrait img {
+  object-position: 50% 50%;
+}
+
+[data-theme='dark'] .figure-tile img {
+  filter: brightness(0.93);
+}
+
+.figure-tag {
+  position: absolute;
+  left: 11px;
+  bottom: 11px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 22, 24, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+  transition: opacity 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.22s var(--ease);
+}
+
+.figure-tile:hover,
+.figure-tile.is-linked {
+  border-color: var(--wx-green-line);
+  box-shadow: var(--shadow-pill-hover);
+}
+
+.figure-tile:hover img,
+.figure-tile.is-linked img {
+  transform: scale(1.035);
+  filter: brightness(1);
+}
+
+.figure-tile:hover .figure-tag,
+.figure-tile.is-linked .figure-tag {
+  opacity: 1;
+  background: rgba(20, 22, 24, 0.76);
+}
+
+.figure-spread.has-focus .figure-tile:not(.is-linked):not(:hover) {
+  opacity: 0.62;
+}
+
+.figure-colophon-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.figure-series-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--wx-green-text);
+}
+
+.figure-series-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.figure-index-list {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0;
+}
+
+.figure-index-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 4px;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  transition: color 0.18s var(--ease), opacity 0.2s var(--ease), padding-left 0.2s var(--ease);
+}
+
+.figure-index-row:first-child {
+  border-top: none;
+}
+
+@media (hover: hover) {
+  .figure-index-list:has(.figure-index-row:hover) .figure-index-row:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+.figure-index-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s var(--ease);
+}
+
+.figure-index-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: color 0.18s var(--ease);
+}
+
+.figure-index-mood {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: color 0.18s var(--ease);
+}
+
+.figure-index-row:hover,
+.figure-index-row.is-linked {
+  padding-left: 8px;
+}
+
+.figure-index-row:hover .figure-index-num,
+.figure-index-row:hover .figure-index-name,
+.figure-index-row.is-linked .figure-index-num,
+.figure-index-row.is-linked .figure-index-name {
+  color: var(--wx-green-text);
+}
+
+.figure-index-row:hover .figure-index-mood,
+.figure-index-row.is-linked .figure-index-mood {
+  color: var(--ink-secondary);
+}
+
+.figure-colophon-foot {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
 
 /* ==========================================================================
    News — Date Axis (No Box Clutter)
@@ -649,7 +904,131 @@
   -webkit-touch-callout: default;
 }
 
+/* ==========================================================================
+   Figure Series Lightbox Modal
+   ========================================================================== */
+.figure-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--pill-border);
+  border-radius: 22px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  width: min(468px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-shadow: var(--shadow-dialog);
+}
+.figure-dialog[open] {
+  animation: dialog-in 0.24s var(--ease) both;
+}
+.figure-dialog::backdrop {
+  background: rgba(14, 16, 17, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.figure-dialog-inner {
+  padding: 14px 20px 20px;
+}
+
+.figure-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.figure-dialog-heading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.figure-dialog-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--wx-green-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.figure-dialog-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.figure-dialog-stage {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--bg-subtle);
+  aspect-ratio: 1 / 1;
+}
+
+.figure-dialog-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.figure-dialog-foot {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.figure-dialog-caption {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.figure-dialog-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.figure-step-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--pill-border);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), transform 0.16s var(--ease);
+}
+.figure-step-btn:hover {
+  color: var(--wx-green-text);
+  border-color: var(--wx-green-line);
+  background: var(--bg-subtle);
+}
+.figure-step-btn:active {
+  transform: scale(0.94);
+}
+
+.figure-dialog-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.8em;
+  text-align: center;
+}
+
 @media (max-width: 640px) {
+  .hero-header { gap: 14px; margin-bottom: 18px; }
+  .hero-figure-btn { width: 60px; height: 60px; border-radius: 15px; }
   .pill-btn { min-height: 40px; padding: 8px 14px; font-size: 0.86rem; }
   .affiliation-bar {
     display: grid;
@@ -660,6 +1039,17 @@
     padding: 20px 0;
   }
   .affil-item { font-size: 0.875rem; gap: 8px; }
+  .figure-spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile-coding { grid-column: 1 / -1; }
+  .tile-coffee { grid-column: 1 / 2; }
+  .tile-noodles { grid-column: 2 / 3; }
+  .figure-colophon { grid-column: 1 / -1; height: auto; padding: 16px 18px; gap: 12px; border-radius: 13px; }
+  .figure-tile { height: auto; border-radius: 13px; }
+  .figure-tile.is-landscape { aspect-ratio: 4 / 3; }
+  .figure-tile.is-portrait { aspect-ratio: 4 / 5; }
   .news-item { grid-template-columns: 1fr; gap: 2px; }
   .note-link, .honor-row { flex-direction: column; gap: 4px; }
 }
