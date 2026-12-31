@@ -69,7 +69,7 @@
     'news.1':
       'Graduated with M.S. from SWJTU and joined <strong>Tencent WeChat Group (WXG) · WeChat Search</strong>, focusing on Agentic Search, GR, and AI Infra.',
     'news.2':
-      'First-author paper <strong>CoST</strong> published at <strong>IEEE WoWMoM 2026</strong> (CCF-C); code open-sourced on <a href="https://github.com/liikeuforever/CoST_traj" target="_blank" rel="noopener noreferrer">GitHub</a>.',
+      'First-author paper <strong>CoST</strong> published at <strong>IEEE WoWMoM 2026</strong> (CCF-C).',
     'news.3':
       'Co-authored paper <strong>TMan</strong> published at <strong>IEEE ICDE 2024</strong> (CCF-A).',
   };
