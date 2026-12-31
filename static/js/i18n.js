@@ -27,10 +27,22 @@
     'figure.3.title': 'Dinner First',
     'figure.3.mood': 'Golden Hour',
     'heading.news': 'News',
+    'heading.experience': 'Experience',
     'heading.publications': 'Papers',
     'heading.notes': 'Notes',
     'heading.honors': 'Honors',
     'heading.friends': 'Friends',
+    'exp.1.period': '2026.06 – Present',
+    'exp.1.org': 'Tencent WeChat (WXG) · WeChat Search',
+    'exp.1.role': 'Backend Engineer',
+    'exp.1.desc': 'Working on WeChat Search backend and retrieval pipelines, focusing on Agentic Search, Agent Harness, Generative Retrieval (GR), and AI Infra.',
+    'exp.2.org': 'CnosDB (Nuosi Tech)',
+    'exp.2.role': 'Database Kernel Intern',
+    'exp.3.org': 'JD Technology · JD Intelligent Cities Research',
+    'exp.3.role': 'Research & Engineering Intern',
+    'exp.3.desc': 'Worked on the urban spatio-temporal data engine JUST and large-scale trajectory indexing, contributing to the IEEE ICDE 2024 paper TMan.',
+    'exp.4.org': 'Southwest Jiaotong University',
+    'exp.4.role': 'B.S. (Honors) & M.S. in Computer Science',
     'note.1': 'Tiny-LLM Week 1: Building an LLM from Scratch (Day 1)',
     'note.2': 'Mini-LSM: Building an LSM-Tree from 0 to 100',
     'note.3': 'Notes on B+Tree & LSM-Tree: A Survey',
@@ -47,8 +59,10 @@
     'honor.4.award': '2nd Prize',
     'honor.5.name': 'China College Students Service Outsourcing Innovation Competition',
     'honor.5.award': 'National 2nd Prize',
-    'honor.6.name': 'SWJTU Outstanding Undergraduate Thesis',
-    'honor.6.award': 'Top 1%',
+    'honor.6.name': 'China National Industrial Design Competition (Sichuan Division)',
+    'honor.6.award': 'Provincial 1st Prize',
+    'honor.7.name': 'SWJTU Outstanding Undergraduate Thesis',
+    'honor.7.award': 'Top 1%',
     'friends.huajunHe.name': 'Huajun He',
     'friends.huajunHe.affiliation': 'Distinguished Associate Research\u00a0Fellow at Southwest Jiaotong University',
     'friends.huajunHe.bio': 'Huajun studies distributed spatiotemporal data management, vector indexing, and memory systems for AI\u00a0agents. He mentored me on the TMan project and later gave me invaluable guidance on CoST.',
@@ -72,6 +86,12 @@
       'First-author paper <strong>CoST</strong> published at <strong>IEEE WoWMoM 2026</strong> (CCF-C).',
     'news.3':
       'Co-authored paper <strong>TMan</strong> published at <strong>IEEE ICDE 2024</strong> (CCF-A).',
+    'exp.2.desc':
+      'Contributed in Rust to the open-source distributed time-series database <a href="https://github.com/cnosdb/cnosdb/commits?author=liikeuforever" target="_blank" rel="noopener noreferrer">CnosDB</a>, working on TSM storage format, cross-node error serialization, PostgreSQL FDW, and Telegraf integration.',
+    'exp.4.desc':
+      'B.S. in Computer Science Honors Program (Rank 2/20) and M.S. (GPA 92/100), advised by <a href="https://urban-computing.com/yuzheng" target="_blank" rel="noopener noreferrer">Prof. Yu Zheng</a>.',
+    'honors.cpcfinder':
+      'Full ICPC / CCPC contest records are archived on <a href="https://cpcfinder.com/student/9a19c8df-f5be-49ed-a1fe-7d39a9db09d5" target="_blank" rel="noopener noreferrer">CPC Finder</a>.',
   };
 
   const EN_TOAST = {

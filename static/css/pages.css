@@ -162,7 +162,9 @@
 /* Quiet editorial prose links: calm ink underline -> WeChat green on hover */
 .hero-bio a,
 .news-body a,
-.pub-authors a {
+.exp-desc a,
+.pub-authors a,
+.honors-footnote a {
   color: var(--ink-primary);
   font-weight: 400;
   text-decoration: underline;
@@ -174,7 +176,9 @@
 
 .hero-bio a:hover,
 .news-body a:hover,
-.pub-authors a:hover {
+.exp-desc a:hover,
+.pub-authors a:hover,
+.honors-footnote a:hover {
   color: var(--wx-green-text);
   text-decoration-color: var(--wx-green-text);
 }
@@ -551,6 +555,70 @@
 }
 
 /* ==========================================================================
+   Experience — Restrained Swiss Timeline Ledger
+   ========================================================================== */
+.exp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+.exp-item:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.exp-period {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.exp-body {
+  min-width: 0;
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.exp-org {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+.exp-role {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.exp-desc {
+  margin-top: 5px;
+  font-size: 0.90625rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
    Publications — Prominent Titles + Restrained Metadata + Smooth BibTeX
    ========================================================================== */
 .pub-list {
@@ -783,6 +851,15 @@
   color: var(--ink-muted);
   min-width: 2.6em;
   text-align: right;
+}
+
+.honors-footnote {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
 }
 
 /* Friends */
@@ -1050,5 +1127,6 @@
   .figure-tile.is-landscape { aspect-ratio: 4 / 3; }
   .figure-tile.is-portrait { aspect-ratio: 4 / 5; }
   .news-item { grid-template-columns: 1fr; gap: 2px; }
+  .exp-item { grid-template-columns: 1fr; gap: 4px; padding-top: 16px; margin-top: 16px; }
   .note-link, .honor-row { flex-direction: column; gap: 4px; }
 }
