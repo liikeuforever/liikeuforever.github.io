@@ -134,6 +134,15 @@
 .hero-motto:hover {
   color: var(--wx-green-hover);
 }
+@media (hover: hover) {
+  .hero-motto:hover {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--wx-green-line);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+}
 .hero-motto:active {
   transform: scale(0.985);
 }
@@ -1041,6 +1050,7 @@
   border: 1px solid var(--hairline);
   background: var(--bg-subtle);
   aspect-ratio: 1 / 1;
+  touch-action: pan-y;
 }
 
 .figure-dialog-img {

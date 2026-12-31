@@ -481,10 +481,18 @@
       return '晚饭吃：';
     }
 
+    function syncMottoTitle() {
+      const en = document.documentElement.lang === 'en';
+      trigger.setAttribute('title', en ? 'Click to pick your next meal' : '点一下，随机决定下顿吃什么');
+    }
+
     trigger.addEventListener('click', () => {
       const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
       notify(mealPrefix(lang) + nextMeal(lang));
     });
+
+    window.addEventListener('denji:langchange', syncMottoTitle);
+    syncMottoTitle();
   }
 
   function initFigureGallery() {
@@ -617,6 +625,30 @@
     document.querySelectorAll('[data-figure-open]').forEach(btn => {
       btn.addEventListener('click', () => open(Number(btn.dataset.figureOpen), btn));
     });
+
+    const stageEl = dialog.querySelector('.figure-dialog-stage');
+    let touchStartX = null;
+    let touchStartY = null;
+
+    stageEl?.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) {
+        touchStartX = null;
+        return;
+      }
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    stageEl?.addEventListener('touchend', event => {
+      if (touchStartX == null || event.changedTouches.length !== 1) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        step(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
 
     prevBtn?.addEventListener('click', () => step(-1));
     nextBtn?.addEventListener('click', () => step(1));
